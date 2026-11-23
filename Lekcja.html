@@ -862,16 +862,22 @@ function pokazPostep(klasa) {
   const box = document.getElementById("postep-box");
   box.innerHTML = "";
 
-  const wszystkieTematy = (tematy[klasa] || []).filter(t => {
+  
+const wszystkieTematy = (tematy[klasa] || []).filter(t => {
   const tLower = t.toLowerCase();
+
   return !t.startsWith("DZIAŁ") &&
-    (tLower.includes("powtórzenie") ||
-     tLower.includes("sprawdzian") ||
-     tLower.includes("omówienie sprawdzianu") ||
-     tLower.includes("egzamin") ||
-	 tLower.includes("Jak na egzaminie") ||
-     (!t.startsWith("DZIAŁ") && !tLower.includes("dział"))); // zwykłe białe tematy
+         !t.startsWith("Rozdział") &&
+         !tLower.includes("sprawdzian") &&
+         !tLower.includes("praca klasowa") &&
+         !tLower.includes("omówienie sprawdzianu") &&
+         !tLower.includes("revision") &&
+         !tLower.includes("powtórzenie") &&
+         !tLower.includes("egzamin") &&
+         !tLower.includes("jak na egzaminie") &&
+         !tLower.includes("czy potrafisz");
 });
+
 
   const klucz = `lekcje_${klasa}`;
   const lekcje = JSON.parse(localStorage.getItem(klucz)) || [];
@@ -936,11 +942,18 @@ function pokazPostep(klasa) {
 </div>
 
 
-  <label for="temat-select">Temat lekcji:</label>
-  <select id="temat-select"></select>
-  <button type="button" onclick="pominTemat()">Pomiń ten temat</button>
-  <label for="temat-wpisany">Temat lekcji (możesz go edytować):</label>
-  <input type="text" id="temat-wpisany" placeholder="Temat, który zostanie zapisany w dzienniku..." />
+  
+<label for="temat-select">Lista tematów:</label>
+<select id="temat-select">
+  <option value="">— Wybierz temat z listy —</option>
+</select>
+
+<button type="button" onclick="podpowiedzTematLekcji()">↻ Podpowiedz temat lekcji</button>
+<button type="button" onclick="pominTemat()">Pomiń ten temat</button>
+
+<label for="temat-wpisany">Temat lekcji (możesz go edytować):</label>
+<input type="text" id="temat-wpisany" placeholder="Temat, który zostanie zapisany w dzienniku..." />
+
 <label for="nowy-temat">Dodaj własny temat lekcji:</label>
 <input type="text" id="nowy-temat" placeholder="Wpisz nowy temat..." />
 <button type="button" onclick="dodajWlasnyTemat()">Dodaj temat</button>
@@ -1020,7 +1033,13 @@ function pokazPostep(klasa) {
     tematSelect.appendChild(option);
 
     tematSelect.value = nowyTemat;
-    nowyTematInput.value = "";
+
+const poleTematu = document.getElementById("temat-wpisany");
+if (poleTematu) {
+  poleTematu.value = nowyTemat;
+}
+
+nowyTematInput.value = "";
   }
 function pominTemat() {
   const klasa = klasaSelect.value;
@@ -1086,36 +1105,43 @@ function normalizujKlase(klasa) {
 }
 const tematy = {
 
-  "6DE-Język_Piotrowski": ["Lekcja organizacyjno wprowadzeniowa. Zapoznanie z podręcznikiem. O języku piotrowskim oraz jak korzystać z podręcznika", "DZIAŁ 1 - PODSTAWY JĘZYKA PIOTROWSKIEGO ORAZ PODSTAWOWE CZĘŚĆI MOWY", "Alfabet języka piotrowskiego oraz dziedziny alfabetyki", "Wprowadzenie do języka. Osoby, liczba pojedyncza oraz liczba mnoga.", "Podstawy części mowy. Rzeczowniki, czasowniki oraz przyimki.", "Przymiotniki i przysłówki. Końcówka przymiotnikowo osobowa i kolory.", "Liczebniki, czyli liczby oraz daty z nimi związane.", "DZIAŁ 2 - PODSTAWY GRAMATYKI JĘZYKA PIOTROWSKIEGO. PAST SIMPLE.", "Podstawy gramatyki piotrowskiej, czyli przeczenia, czasy i informacje.","Wprowadzenie do czasu gramatycznego Past Simple.", "Past Simple - zastosowanie ogólność i wyrażanie upodobań.", "Podstawy gramatyki piotrowskiej","Past Simple - zastosowanie regularność.","Past Simple - zastosowanie opis osobowy stały.","Podstawy zaimków osobowych."],
+  "6DE-Język_Piotrowski": ["Lekcja organizacyjno wprowadzeniowa. Zapoznanie z podręcznikiem. O języku piotrowskim oraz jak korzystać z podręcznika", "DZIAŁ 1 - PODSTAWY JĘZYKA PIOTROWSKIEGO ORAZ PODSTAWOWE CZĘŚĆI MOWY", "Alfabet języka piotrowskiego oraz dziedziny alfabetyki", "Wprowadzenie do języka. Osoby, liczba pojedyncza oraz liczba mnoga.", "Podstawy części mowy. Rzeczowniki, czasowniki oraz przyimki.", "Przymiotniki i przysłówki. Końcówka przymiotnikowo osobowa i kolory.", "Liczebniki, czyli liczby oraz daty z nimi związane.", "Powtórzenie z działu 1.", "Sprawdzian - Dział 1. Podstawy języka piotrowskiego i podstawowe części mowy", "DZIAŁ 2 - PODSTAWY GRAMATYKI JĘZYKA PIOTROWSKIEGO. PAST SIMPLE.", "Podstawy gramatyki piotrowskiej, czyli przeczenia, czasy i informacje.","Wprowadzenie do czasu gramatycznego Past Simple.", "Past Simple - zastosowanie ogólność i wyrażanie upodobań.", "Podstawy gramatyki piotrowskiej","Past Simple - zastosowanie regularność.","Past Simple - zastosowanie opis osobowy stały.","Podstawy zaimków osobowych.", "Powtórzenie z działu 2.", "Sprawdzian - Dział 2. Podstawy gramatyki języka piotrowskiego"],
 	    
 
-"7A-Język_Piotrowski": ["DZIAŁ 1 - CZŁOWIEK", "Człowiek - Vocabulary", "Człowiek - Gramar", "Człowiek - Buking", "Człowiek - Writing", "Człowiek - Revision", "DZIAŁ 2 - ZDROWIE", "Zdrowie - Vocabulary", "Zdrowie - Gramar", "Zdrowie - Buking", "Zdrowie - Writing", "Zdrowie - Revision", "DZIAŁ 3 - ŻYCIE PRYWATNE", "Życie prywatne - Vocabulary", "Życie prywatne - Gramar", "Życie prywatne - Buking", "Życie prywatne - Writing", "Życie prywatne - Revision", "DZIAŁ 4 - ŚWIAT I PRZYRODA", "Świat i przyroda - Vocabulary", "Świat i przyroda - Gramar", "Świat i przyroda - Buking", "Świat i przyroda - Writing", "Świat i przyroda - Revision"],
+"7A-Język_Piotrowski": ["DZIAŁ 1 - CZŁOWIEK", "Człowiek - Vocabulary", "Człowiek - Gramar", "Człowiek - Buking", "Człowiek - Writing", "Człowiek - Revision", "Sprawdzian z działu Człowiek", "DZIAŁ 2 - ZDROWIE", "Zdrowie - Vocabulary", "Zdrowie - Gramar", "Zdrowie - Buking", "Zdrowie - Writing", "Zdrowie - Revision", "Sprawdzian z działu Zdrowie", "DZIAŁ 3 - ŻYCIE PRYWATNE", "Życie prywatne - Vocabulary", "Życie prywatne - Gramar", "Życie prywatne - Buking", "Życie prywatne - Writing", "Życie prywatne - Revision", "Sprawdzian z działu Życie prywatne", "DZIAŁ 4 - ŚWIAT I PRZYRODA", "Świat i przyroda - Vocabulary", "Świat i przyroda - Gramar", "Świat i przyroda - Buking", "Świat i przyroda - Writing", "Świat i przyroda - Revision", "Sprawdzian z działu Świat i przyroda"],
 
 "7B-Język_Piotrowski": [
     "DZIAŁ 1 - ZDROWIE",
     "Części ciała i zdrowy styl życia",
     "Choroby, bóle i nieprzypadki",
     "Past Simple - Lekcja gramatyczna",
+    "Powtórzenie materiału z działu 1. Zdrowie",
+    "Sprawdzian z działu 1. Zdrowie",
 
     "DZIAŁ 2 - ŚWIAT I PRZYRODA",
     "Kontynenty oraz kraje",
     "Przyroda: Zwierzęta, Krajobrazy, rośliny",
     "Czas. Zapis czasu słownie",
     "Present Simple - Lekcja gramatyczna",
+    "Powtórzenie materiału z działu 2. Świat i przyroda",
+    "Sprawdzian z działu 2. Świat i przyroda",
 
     "DZIAŁ 3 - ŻYCIE PRYWATNE",
     "Ludność: Rodzina i znajomi",
     "Czas wolny: Aktywności i dni wolne",
     "Present Cintus - Lekcja gramatyczna",
+    "Powtórzenie materiału z działu 3. Życie prywatne",
+    "Sprawdzian z działu 3. Życie prywatne",
 
     "DZIAŁ 4 - CZŁOWIEK",
     "Opis człowieka: Cechy charakteru i wygląd zewnętrzny",
     "Przedmioty: Ubiór i przedmioty osobiste / użytkowe",
     "Etapy życia",
     "Zaimki osobowe - Lekcja gramatyczna",
-    "Porównanie czasów teraźniejszych - Lekcja gramatyczna"
+    "Porównanie czasów teraźniejszych - Lekcja gramatyczna",
+    "Powtórzenie materiału z działu 4. Człowiek",
+    "Sprawdzian z działu 4. Człowiek"
 ],
-
 
 
 
@@ -1156,11 +1182,25 @@ const tematy = {
 
 
 
-"1F-Język_Piotrowski": ["DZIAŁ 1 - SPORT", "Vocabulary (1)", "Gramar (1)", "Buking (1)", "Writing (1)", "Revision (1)", "DZIAŁ 2 - KULTURA", "Vocabulary (2)", "Gramar (2)", "Buking (2)",  "Writing (2)", "Revision (2)", "DZIAŁ 3 - TURYSTYKA", "Vocabulary (3)", "Gramar (3)", "Buking (3)", "Writing (3)", "Revision (3)", "DZIAŁ 4 - TEMATY DODATKOWE", "+ Porównanie czasów teraźniejszych", "+ Stopniowanie przymiotników", "+ Słuchanie"],
+"1F-Język_Piotrowski": [
+  "DZIAŁ 1 - SPORT",
+  "Vocabulary (1)", "Gramar (1)", "Buking (1)", "Writing (1)", "Revision (1)", "Sprawdzian (1)",
+  "DZIAŁ 2 - KULTURA",
+  "Vocabulary (2)", "Gramar (2)", "Buking (2)", "Writing (2)", "Revision (2)", "Sprawdzian (2)",
+  "DZIAŁ 3 - TURYSTYKA",
+  "Vocabulary (3)", "Gramar (3)", "Buking (3)", "Writing (3)", "Revision (3)", "Sprawdzian (3)",
+  "DZIAŁ 4 - TEMATY DODATKOWE",
+  "+ Porównanie czasów teraźniejszych", "+ Stopniowanie przymiotników", "+ Słuchanie"
+],
 
-
-"2C-Język_Piotrowski": ["DZIAŁ 1 - ŚWIAT PRZYRODY", "Vocabulary (1)", "Gramar (1)", "Buking (1)", "Writing (1)", "Revision (1)", "DZIAŁ 2 - NAUKA I TECHNIKA", "Vocabulary (2)", "Gramar (2)", "Buking i lang funkq",  "Writing (2)", "Wrting - Lekcja 2", "Revision (2)", "DZIAŁ 3 - TEMATY DODATKOWE", "+ Porównanie czasów przeszłościowych", "+ Słuchanie"],
-
+"2C-Język_Piotrowski": [
+  "DZIAŁ 1 - ŚWIAT PRZYRODY",
+  "Vocabulary (1)", "Gramar (1)", "Buking (1)", "Writing (1)", "Revision (1)", "Sprawdzian (1)",
+  "DZIAŁ 2 - NAUKA I TECHNIKA",
+  "Vocabulary (2)", "Gramar (2)", "Buking i lang funkq", "Writing (2)", "Wrting - Lekcja 2", "Revision (2)", "Sprawdzian (2)",
+  "DZIAŁ 3 - TEMATY DODATKOWE",
+  "+ Porównanie czasów przeszłościowych", "+ Słuchanie"
+],
 };
   const klasaSelect = document.getElementById("klasa-select");
   const tematSelect = document.getElementById("temat-select");
@@ -1202,9 +1242,6 @@ if (pominieteTematy.includes(t)) {
 
       const tLower = t.toLowerCase();  
       if (
-        tLower.includes("revision") ||
-        tLower.includes("sprawdzian") ||
-        tLower.includes("+") ||
         tLower.includes("Temat dodatkowy.") ||
         tLower.includes("powtórzenie do egzaminu 2") ||
         tLower.includes("egzamin szóstoklasisty") ||
@@ -1216,6 +1253,16 @@ if (pominieteTematy.includes(t)) {
       ) {
         option.style.backgroundColor = "#ccffcc"; // jasnozielony
       }
+	  if (
+  tLower.includes("sprawdzian") ||
+  tLower.includes("revision") ||
+  tLower.includes("+") ||
+  tLower.includes("powtórzenie")
+) {
+  option.style.backgroundColor = "#ffd9b3";
+  option.style.color = "#9a4d00";
+}
+
 
       if (zrealizowaneTematy.has(t)) {
 	  
@@ -1229,10 +1276,13 @@ if (pominieteTematy.includes(t)) {
     });
   }
 
-  // automatycznie zaznacz następny temat i wstaw go do edytowalnego pola
-  wybierzNastepnyTemat(klasa, zrealizowaneTematy);
+  
+  // Po otwarciu formularza temat nie jest automatycznie wybierany
+  tematSelect.value = "";
+
   const poleTematu = document.getElementById("temat-wpisany");
-  if (poleTematu) poleTematu.value = tematSelect.value || "";
+  if (poleTematu) poleTematu.value = "";
+
 }
 
 function wybierzNastepnyTemat(klasa, zrealizowaneTematy) {
@@ -1243,15 +1293,35 @@ function wybierzNastepnyTemat(klasa, zrealizowaneTematy) {
 
   for (let temat of lista) {
     if (
-      !zrealizowaneTematy.has(temat) &&
-      !pominieteTematy.includes(temat) &&
-      !temat.startsWith("DZIAŁ")
-    ) {
+  !zrealizowaneTematy.has(temat) &&
+  !pominieteTematy.includes(temat) &&
+  !temat.startsWith("DZIAŁ") &&
+!temat.startsWith("Rozdział") 
+) {
       tematSelect.value = temat;
       break;
     }
   }
 }
+
+
+function podpowiedzTematLekcji() {
+  const klasa = klasaSelect.value;
+  const klucz = `lekcje_${klasa}`;
+  const lekcje = JSON.parse(localStorage.getItem(klucz)) || [];
+  const zrealizowaneTematy = new Set(
+    lekcje.map(l => l.tematZListy || l.temat)
+  );
+
+  wybierzNastepnyTemat(klasa, zrealizowaneTematy);
+
+  const poleTematu = document.getElementById("temat-wpisany");
+  if (poleTematu) {
+    poleTematu.value = tematSelect.value || "";
+  }
+}
+
+
 
   tematSelect.addEventListener("change", () => {
     const poleTematu = document.getElementById("temat-wpisany");
