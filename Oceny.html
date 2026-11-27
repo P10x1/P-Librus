@@ -1484,13 +1484,27 @@ function pokazTabelePodsumowania() {
     const przewidywana = ocenyUcznia.find(o => o.typ === 'Przewidywana');
     const roczna = ocenyUcznia.find(o => o.typ === 'Roczna');
 
-    const liczby = biezace
-      .filter(o => !isNaN(parseInt(o.ocena)))
-      .map(o => parseInt(o.ocena));
+        // Średnia liczona identycznie jak w głównej tabeli ocen
+    let standardoweOceny = [];
+    let modyfikatorySredniej = 0;
 
-    const srednia = liczby.length
-      ? (liczby.reduce((a, b) => a + b, 0) / liczby.length).toFixed(2)
-      : '';
+    biezace.forEach(o => {
+      if (o.wliczana === false) return;
+
+      const val = o.ocena.trim();
+
+      if (val === '+') modyfikatorySredniej += 0.05;
+      else if (val === '-') modyfikatorySredniej -= 0.05;
+      else {
+        const num = przeliczOcene(val);
+        if (num !== null) standardoweOceny.push(num);
+      }
+    });
+
+    const srednia = standardoweOceny.length
+      ? ((standardoweOceny.reduce((a, b) => a + b, 0) / standardoweOceny.length)
+        + modyfikatorySredniej).toFixed(2)
+      : (modyfikatorySredniej !== 0 ? modyfikatorySredniej.toFixed(2) : '');
 
     const ocenyHTML = biezace.map(o => {
   const idx = ocenyUcznia.indexOf(o);
