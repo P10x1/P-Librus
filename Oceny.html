@@ -1442,7 +1442,34 @@ function odmianaOcen(liczba, rodzaj) {
 
 
 
+
+
+
 <script>
+
+function przeliczOcene(val) {
+  if (typeof val !== 'string') return null;
+
+  const str = val.trim();
+
+  const przeliczniki = {
+    '6': 6.0, '6-': 5.75,
+    '5': 5.0, '5+': 5.5, '5-': 4.75,
+    '4': 4.0, '4+': 4.5, '4-': 3.75,
+    '3': 3.0, '3+': 3.5, '3-': 2.75,
+    '2': 2.0, '2+': 2.5, '2-': 1.75,
+    '1': 1.0, '1+': 1.5
+  };
+
+  if (Object.prototype.hasOwnProperty.call(przeliczniki, str)) {
+    return przeliczniki[str];
+  }
+
+  const num = parseFloat(str);
+  return !isNaN(num) ? num : null;
+}
+
+
 function otworzOcenyPodsumowujace() {
   const klasa = document.getElementById('klasa').value;
 
