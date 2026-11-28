@@ -664,6 +664,180 @@ footer p {
     white-space: normal;
     line-height: 1.4;
 }
+
+/* ===== MODAL ZASTĘPSTWA ===== */
+
+#modal-zastepstwa {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(20, 32, 45, 0.55);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+#modal-zastepstwa .modal-zawartosc {
+  background: white;
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  box-sizing: border-box;
+}
+
+.modal-naglowek {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 8px;
+}
+
+.modal-naglowek h2 {
+  margin: 0;
+}
+
+.modal-zamknij {
+  border: none;
+  background: transparent;
+  font-size: 25px;
+  cursor: pointer;
+  color: #777;
+}
+
+.modal-opis {
+  color: #718096;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.modal-rodzaje {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.modal-rodzaj {
+  border: 1px solid #d5dce4;
+  border-radius: 9px;
+  padding: 14px;
+  cursor: pointer;
+  background: white;
+  text-align: left;
+}
+
+.modal-rodzaj.aktywny {
+  border: 2px solid #2a6f97;
+  background: #f0f7fc;
+}
+
+.modal-rodzaj strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #244b70;
+}
+
+.modal-rodzaj small {
+  color: #718096;
+  line-height: 1.4;
+}
+
+.modal-sekcja {
+  margin-top: 20px;
+}
+
+.modal-sekcja h3 {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.modal-wyszukiwarka {
+  margin-bottom: 10px;
+}
+
+.modal-lista {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid #dce2e8;
+  border-radius: 8px;
+}
+
+.modal-pozycja {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #edf0f3;
+  cursor: pointer;
+  margin: 0;
+  font-weight: normal;
+}
+
+.modal-pozycja:last-child {
+  border-bottom: none;
+}
+
+.modal-pozycja:hover {
+  background: #f5f8fb;
+}
+
+.modal-pozycja input {
+  width: auto;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.modal-pozycja small {
+  display: block;
+  color: #778391;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.modal-zrealizowany {
+  color: #23834b;
+  font-size: 11px;
+  font-weight: bold;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.modal-stopka {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid #e5e9ed;
+}
+
+.modal-zapisz {
+  background: #244b70;
+  color: white;
+  border-color: #244b70;
+}
+
+.modal-zapisz:hover {
+  background: #193a59;
+}
+
+@media (max-width: 550px) {
+  #modal-zastepstwa .modal-zawartosc {
+    padding: 17px;
+  }
+
+  .modal-rodzaje {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -835,29 +1009,7 @@ function powrotDoPlanu() {
 </div>
 
 <script>
-function pokazPostep(klasa) {
-  const box = document.getElementById("postep-box");
-  box.innerHTML = "";
 
-  const wszystkieTematy = tematy[klasa] || [];
-  const klucz = `lekcje_${klasa}`;
-  const lekcje = JSON.parse(localStorage.getItem(klucz)) || [];
-
-  const zrealizowaneTematy = new Set(lekcje.map(l => l.tematZListy || l.temat));
-
-  const liczbaZrealizowanych = wszystkieTematy.filter(t => zrealizowaneTematy.has(t)).length;
-  const liczbaWszystkich = wszystkieTematy.length;
-  const procent = liczbaWszystkich ? Math.round((liczbaZrealizowanych / liczbaWszystkich) * 100) : 0;
-
-  box.innerHTML = `
-    <p>Zrealizowano <strong>${liczbaZrealizowanych}</strong> z <strong>${liczbaWszystkich}</strong> tematów (${procent}%)</p>
-    <div style="background: #eee; border-radius: 10px; overflow: hidden; height: 20px;">
-      <div style="width: ${procent}%; background: #3f8a4e; height: 100%; color: white; text-align: center; font-size: 12px;">
-        ${procent}%
-      </div>
-    </div>
-  `;
-}
 function pokazPostep(klasa) {
   const box = document.getElementById("postep-box");
   box.innerHTML = "";
@@ -872,6 +1024,7 @@ const wszystkieTematy = (tematy[klasa] || []).filter(t => {
          !tLower.includes("praca klasowa") &&
          !tLower.includes("omówienie sprawdzianu") &&
          !tLower.includes("revision") &&
+		          !tLower.includes("+") &&
          !tLower.includes("powtórzenie") &&
          !tLower.includes("egzamin") &&
          !tLower.includes("jak na egzaminie") &&
@@ -1651,7 +1804,14 @@ function zapiszLekcje() {
   }
 
   pokazHistorieLekcji(klasa);
-  pokazPostep(klasa);
+pokazPostep(klasa);
+
+// Automatyczny powrót do planu po zapisaniu lekcji
+document.getElementById("lekcja-form").style.display = "none";
+document.getElementById("plan-lekcji").style.display = "block";
+
+currentDate = new Date(data + "T12:00:00");
+pokazPlan(currentDate);
 }
 
 
@@ -1713,6 +1873,166 @@ function edytujLekcje(index, klasa) {
   }
 
   // Stary wpis pozostaje w historii do momentu zapisania zmian
+}
+
+function edytujLekcjeZPlanu(klasa, data) {
+
+  const klucz = `lekcje_${klasa}`;
+  const lekcje = JSON.parse(localStorage.getItem(klucz)) || [];
+
+  // Szukamy zapisanej lekcji z konkretnego dnia
+  const index = lekcje.findIndex(l =>
+    l.klasa === klasa &&
+    l.data === data &&
+    l.status !== "odwolana" &&
+    l.status !== "odwołana"
+  );
+
+  if (index === -1) {
+    alert("Nie znaleziono zapisanej lekcji do edycji.");
+    return;
+  }
+
+  // Najpierw otwieramy normalny formularz
+  otworzLekcje(klasa, data);
+
+  // Następnie wczytujemy dane istniejącej lekcji
+  edytujLekcje(index, klasa);
+}
+
+
+function usunWpisIOdwolaj(klasa, data) {
+
+  if (!confirm(`Czy na pewno chcesz usunąć wpis lekcji klasy ${klasa} z dnia ${data} i odwołać lekcję?`)) {
+    return;
+  }
+
+  const klucz = `lekcje_${klasa}`;
+  const lekcje = JSON.parse(localStorage.getItem(klucz)) || [];
+
+  // Usuwamy wpis lekcji z tego dnia
+  const pozostaleLekcje = lekcje.filter(l =>
+    !(l.klasa === klasa && l.data === data)
+  );
+
+  // Dodajemy informację, że lekcja została odwołana
+  pozostaleLekcje.push({
+    data: data,
+    klasa: klasa,
+    temat: "—",
+    status: "odwolana"
+  });
+
+  localStorage.setItem(klucz, JSON.stringify(pozostaleLekcje));
+
+  // Odświeżamy plan
+  pokazPlan(new Date(data + "T12:00:00"));
+
+  pokazPowiadomienie(
+    "Usunięto wpis i odwołano lekcję",
+    `${klasa} – ${data}`
+  );
+}
+
+
+function wybierzRodzajZastepstwa(klasa, data) {
+
+  const wybor = prompt(
+    "Wybierz rodzaj zastępstwa:\n\n" +
+    "1 – Zastępstwo z zaplanowanym tematem\n" +
+    "2 – Zastępstwo bez zaplanowanego tematu\n\n" +
+    "Wpisz 1 lub 2:"
+  );
+
+  if (wybor === "1") {
+    zastepstwoZTematem(klasa, data);
+  } else if (wybor === "2") {
+    zastepstwoBezTematu(klasa, data);
+  }
+}
+
+
+// ZASTĘPSTWO Z ZAPLANOWANYM TEMATEM
+function zastepstwoZTematem(klasa, data) {
+
+  const listaTematow = tematy[klasa] || [];
+
+  const dostepneTematy = listaTematow.filter(t =>
+    !t.startsWith("DZIAŁ") &&
+    !t.startsWith("Rozdział")
+  );
+
+  if (!dostepneTematy.length) {
+    alert("Nie znaleziono tematów dla tej klasy.");
+    return;
+  }
+
+  const listaTekstowa = dostepneTematy
+    .map((t, i) => `${i + 1} – ${t}`)
+    .join("\n");
+
+  const numer = prompt(
+    "Wybierz temat, który został zrealizowany podczas zastępstwa:\n\n" +
+    listaTekstowa
+  );
+
+  if (numer === null) return;
+
+  const indeks = Number(numer) - 1;
+
+  if (!Number.isInteger(indeks) || indeks < 0 || indeks >= dostepneTematy.length) {
+    alert("Nieprawidłowy numer tematu.");
+    return;
+  }
+
+  const wybranyTemat = dostepneTematy[indeks];
+
+  zapiszZastepstwo(klasa, data, wybranyTemat, wybranyTemat);
+}
+
+
+// ZASTĘPSTWO BEZ ZAPLANOWANEGO TEMATU
+function zastepstwoBezTematu(klasa, data) {
+
+  const temat = prompt("Wpisz, co odbyło się podczas zastępstwa:");
+
+  if (temat === null || !temat.trim()) {
+    return;
+  }
+
+  zapiszZastepstwo(klasa, data, temat.trim(), "");
+}
+
+
+// WSPÓLNE ZAPISYWANIE ZASTĘPSTWA
+function zapiszZastepstwo(klasa, data, temat, tematZListy) {
+
+  const klucz = `lekcje_${klasa}`;
+  const lekcje = JSON.parse(localStorage.getItem(klucz)) || [];
+
+  // Usuwamy poprzedni wpis z tego dnia
+  const pozostaleLekcje = lekcje.filter(l =>
+    !(l.klasa === klasa && l.data === data)
+  );
+
+  pozostaleLekcje.push({
+    data: data,
+    klasa: klasa,
+    temat: temat,
+    tematZListy: tematZListy,
+    opis: "",
+    status: "zastepstwo",
+    zastepca: ""
+  });
+
+  localStorage.setItem(klucz, JSON.stringify(pozostaleLekcje));
+
+  pokazPlan(new Date(data + "T12:00:00"));
+
+  pokazPowiadomienie(
+    "Zastępstwo zapisane",
+    `${klasa} – ${temat}`
+  );
 }
 
 
@@ -1874,7 +2194,7 @@ function pokazTabeleWyboruKlasy() {
       : klasa;
 
     tr.innerHTML = `
-      <td style="background-color:${kolory[klasa] || 'transparent'}; width: 10px;"></td>
+      <td style="background-color:transparent; width: 10px;"></td>
       <td>${nazwaKlasy}</td>
       <td>${ostatnia ? ostatnia.temat : '<em>–</em>'}</td>
       <td>${ostatnia ? ostatnia.data : '<em>–</em>'}</td>
@@ -2263,33 +2583,52 @@ function pokazPlan(date) {
 
     // Budujemy menu akcji w zależności od stanu lekcji
     let selectHtml = "";
-    if (czyZakonczona) {
-      selectHtml = `
-        <select class="akcja-select" onchange="wykonajAkcje(this.value, '${klasa}', '${dzienData}')">
-          <option value="">— klasa zakończona —</option>
-          <option value="zobacz">Zobacz formularz lekcji (podgląd)</option>
-          <option value="przywroc" style="color: #00875a; font-weight: bold;">Przywróć klasę</option>
-        </select>
-      `;
-    } else if (czyOdwolana) {
-      // Menu dla odwołanej lekcji (pozwala np. cofnąć odwołanie poprzez ponowne "wpisanie")
-      selectHtml = `
-        <select class="akcja-select" onchange="wykonajAkcje(this.value, '${klasa}', '${dzienData}')">
-          <option value="">— lekcja odwołana —</option>
-          <option value="otworz">Przywróć i wpisz lekcję</option>
-        </select>
-      `;
-    } else {
-      selectHtml = `
-        <select class="akcja-select" onchange="wykonajAkcje(this.value, '${klasa}', '${dzienData}')">
-          <option value="">— wybierz —</option>
-          <option value="otworz">Wpisz lekcję i sprawdź frekwencję</option>
-          <option value="odwolaj">Odwołaj lekcję</option>
-          <option value="zastepstwo">Wpisz zastępstwo bez dodawania tematu</option>
-          <option value="zakoncz" style="color: #b00020; font-weight: bold;">Zakończ klasę</option>
-        </select>
-      `;
-    }
+
+if (czyZakonczona) {
+
+  selectHtml = `
+    <select class="akcja-select" onchange="wykonajAkcje(this.value, '${klasa}', '${dzienData}')">
+      <option value="">— klasa zakończona —</option>
+      <option value="zobacz">Zobacz formularz lekcji (podgląd)</option>
+      <option value="przywroc" style="color: #00875a; font-weight: bold;">Przywróć klasę</option>
+    </select>
+  `;
+
+} else if (czyOdwolana) {
+
+  selectHtml = `
+    <select class="akcja-select" onchange="wykonajAkcje(this.value, '${klasa}', '${dzienData}')">
+      <option value="">— lekcja odwołana —</option>
+      <option value="otworz">Przywróć i wpisz lekcję</option>
+    </select>
+  `;
+
+} else if (wpisana) {
+
+  // MENU DLA LEKCJI JUŻ WPISANEJ
+  selectHtml = `
+    <select class="akcja-select" onchange="wykonajAkcje(this.value, '${klasa}', '${dzienData}')">
+      <option value="">— wybierz —</option>
+      <option value="edytuj">Edytuj tę lekcję</option>
+      <option value="usun-wpis">Usuń wpis i odwołaj lekcję</option>
+      <option value="zastepstwo">Usuń wpis i wpisz zastępstwo</option>
+      <option value="zakoncz" style="color: #b00020; font-weight: bold;">Zakończ klasę</option>
+    </select>
+  `;
+
+} else {
+
+  // MENU DLA LEKCJI, KTÓRA NIE ZOSTAŁA JESZCZE WPISANA
+  selectHtml = `
+    <select class="akcja-select" onchange="wykonajAkcje(this.value, '${klasa}', '${dzienData}')">
+      <option value="">— wybierz —</option>
+      <option value="otworz">Wpisz lekcję i sprawdź frekwencję</option>
+      <option value="odwolaj">Odwołaj lekcję</option>
+      <option value="zastepstwo">Wpisz zastępstwo</option>
+      <option value="zakoncz" style="color: #b00020; font-weight: bold;">Zakończ klasę</option>
+    </select>
+  `;
+}
 
     const maZapisanaFrekwencje = !!(wpisana && Array.isArray(wpisana.frekwencja) && wpisana.frekwencja.length);
     const statusWidoczny = czyOdwolana ? "odwołana" :
@@ -2331,19 +2670,368 @@ function pokazPlan(date) {
     });
 }
 
+
+// ===== SYSTEM MODALU ZASTĘPSTWA =====
+
+let daneModaluZastepstwa = null;
+let wybranyRodzajZastepstwa = "";
+
+
+const nauczycieleZastepstwa = [
+  {
+    nazwa: "Patryk Prosiak",
+    przedmioty: "Matematyka, Fizyka"
+  },
+  {
+    nazwa: "Julia Bośniak",
+    przedmioty: "Chemia"
+  },
+  {
+    nazwa: "Martyna Wilska",
+    przedmioty: "Edukacja dla bezpieczeństwa, Doradztwo zawodowe"
+  },
+  {
+    nazwa: "Maja Oloj",
+    przedmioty: "Informatyka, Język angielski"
+  },
+  {
+    nazwa: "Justyna Born",
+    przedmioty: "Język angielski"
+  },
+  {
+    nazwa: "Patrycja Mińska",
+    przedmioty: "Muzyka, Świetlica"
+  },
+  {
+    nazwa: "Agata Majewska",
+    przedmioty: "Katachetka religii"
+  },
+  {
+    nazwa: "Maciej Bojnek",
+    przedmioty: "Historia, Wiedza o społeczeństwie"
+  },
+  {
+    nazwa: "Anna Łezka",
+    przedmioty: "Język polski, Matematyka"
+  },
+  {
+    nazwa: "Maria Oksejska",
+    przedmioty: "Język niemiecki"
+  },
+  {
+    nazwa: "Zuzanna Filipińska",
+    przedmioty: "Język hiszpański"
+  },
+  {
+    nazwa: "Julia Komuniak",
+    przedmioty: "Język francuski"
+  },
+  {
+    nazwa: "Krzysztof Sowa",
+    przedmioty: "Wychowanie fizyczne"
+  },
+  {
+    nazwa: "Paweł Krak",
+    przedmioty: "Wychowanie fizyczne"
+  },
+  {
+    nazwa: "Milena Bośniak",
+    przedmioty: "Plastyka, Technika"
+  },
+  {
+    nazwa: "Martyna Polecsa",
+    przedmioty: "Geografia"
+  },
+  {
+    nazwa: "Pomela Muk",
+    przedmioty: "Biologia, Przyroda"
+  },
+  {
+    nazwa: "Piotr Rejmentowski",
+    przedmioty: "Język piotrowski"
+  }
+];
+
+
+function otworzModalZastepstwa(klasa, data) {
+
+  daneModaluZastepstwa = { klasa, data };
+  wybranyRodzajZastepstwa = "";
+
+  document.getElementById("modal-zastepstwa-opis").textContent =
+    `Klasa ${klasa} · ${data}`;
+
+  document.getElementById("modal-pole-tematu").style.display = "none";
+  document.getElementById("modal-pole-wlasnego-tematu").style.display = "none";
+
+  document.getElementById("modal-wlasny-temat").value = "";
+
+  document.getElementById("rodzaj-z-tematem").classList.remove("aktywny");
+  document.getElementById("rodzaj-bez-tematu").classList.remove("aktywny");
+
+  pokazNauczycieliZastepstwa();
+
+  document.getElementById("modal-zastepstwa").style.display = "flex";
+}
+
+
+function zamknijModalZastepstwa() {
+
+  document.getElementById("modal-zastepstwa").style.display = "none";
+
+  daneModaluZastepstwa = null;
+  wybranyRodzajZastepstwa = "";
+}
+
+
+function ustawRodzajZastepstwa(rodzaj) {
+
+  wybranyRodzajZastepstwa = rodzaj;
+
+  document.getElementById("rodzaj-z-tematem").classList.toggle(
+    "aktywny", rodzaj === "temat"
+  );
+
+  document.getElementById("rodzaj-bez-tematu").classList.toggle(
+    "aktywny", rodzaj === "bez-tematu"
+  );
+
+  document.getElementById("modal-pole-tematu").style.display =
+    rodzaj === "temat" ? "block" : "none";
+
+  document.getElementById("modal-pole-wlasnego-tematu").style.display =
+    rodzaj === "bez-tematu" ? "block" : "none";
+
+  if (rodzaj === "temat") {
+    pokazTematyZastepstwa();
+  }
+}
+
+
+// ===== TEMATY – WYGLĄD JAK W FORMULARZU LEKCJI =====
+
+function pokazTematyZastepstwa() {
+
+  const klasa = daneModaluZastepstwa.klasa;
+  const listaTematow = tematy[klasa] || [];
+
+  const klucz = `lekcje_${klasa}`;
+  const lekcje = JSON.parse(localStorage.getItem(klucz)) || [];
+
+  const kluczPominiete = `pominiete_${klasa}`;
+  const pominieteTematy =
+    JSON.parse(localStorage.getItem(kluczPominiete)) || [];
+
+  const zrealizowaneTematy = new Set(
+    lekcje.map(l => l.tematZListy || l.temat)
+  );
+
+  const select = document.getElementById("modal-temat-select");
+
+  select.innerHTML = "";
+
+  const pierwszaOpcja = document.createElement("option");
+  pierwszaOpcja.value = "";
+  pierwszaOpcja.textContent = "— Wybierz temat z listy —";
+  select.appendChild(pierwszaOpcja);
+
+  listaTematow.forEach(t => {
+
+    const option = document.createElement("option");
+    option.value = t;
+
+if (t.startsWith("DZIAŁ") || t.startsWith("Rozdział")) {
+    option.classList.add("dzial-option");
+}
+
+    if (pominieteTematy.includes(t)) {
+
+      option.textContent = "✖ " + t;
+      option.style.color = "#888";
+      option.style.backgroundColor = "#f2f2f2";
+
+    } else {
+
+      option.textContent = t;
+
+      if (zrealizowaneTematy.has(t)) {
+        option.style.backgroundColor = "yellow";
+      }
+    }
+
+    if (pominieteTematy.includes(t)) {
+      option.classList.add("temat-pominiety");
+    }
+
+    select.appendChild(option);
+  });
+
+  select.value = "";
+}
+
+function podpowiedzTematZastepstwa() {
+
+  if (!daneModaluZastepstwa) return;
+
+  const klasa = daneModaluZastepstwa.klasa;
+
+  const klucz = `lekcje_${klasa}`;
+  const lekcje = JSON.parse(localStorage.getItem(klucz)) || [];
+
+  const zrealizowaneTematy = new Set(
+    lekcje.map(l => l.tematZListy || l.temat)
+  );
+
+  const kluczPominiete = `pominiete_${klasa}`;
+  const pominieteTematy =
+    JSON.parse(localStorage.getItem(kluczPominiete)) || [];
+
+  const listaTematow = tematy[klasa] || [];
+
+  const nastepnyTemat = listaTematow.find(temat =>
+    !zrealizowaneTematy.has(temat) &&
+    !pominieteTematy.includes(temat) &&
+    !temat.startsWith("DZIAŁ") &&
+    !temat.startsWith("Rozdział")
+  );
+
+  const select = document.getElementById("modal-temat-select");
+
+  if (!nastepnyTemat) {
+    alert("Nie ma już kolejnych niezrealizowanych tematów.");
+    return;
+  }
+
+  select.value = nastepnyTemat;
+}
+
+// ===== NAUCZYCIEL – ZWYKŁA LISTA ROZWIJANA =====
+
+function pokazNauczycieliZastepstwa() {
+  document.getElementById("modal-nauczyciel").value = "";
+}
+
+
+// ===== ZAPIS ZASTĘPSTWA =====
+
+function zapiszModalZastepstwa() {
+
+  if (!daneModaluZastepstwa) return;
+
+  if (!wybranyRodzajZastepstwa) {
+    alert("Najpierw wybierz rodzaj zastępstwa.");
+    return;
+  }
+
+  let temat = "";
+  let tematZListy = "";
+
+  if (wybranyRodzajZastepstwa === "temat") {
+
+  const wybrany = document.getElementById("modal-temat-select").value;
+
+  if (!wybrany) {
+    alert("Wybierz temat zastępstwa.");
+    return;
+  }
+
+  temat = wybrany;
+  tematZListy = wybrany;
+
+} else {
+
+  temat = document.getElementById("modal-wlasny-temat").value.trim();
+
+  if (!temat) {
+    alert("Wpisz opis zastępstwa.");
+    return;
+  }
+}
+
+
+// Pobieramy jednego wybranego nauczyciela
+const nauczyciel = document.getElementById("modal-nauczyciel").value;
+
+if (!nauczyciel) {
+  alert("Wybierz nauczyciela prowadzącego zastępstwo.");
+  return;
+}
+  const data = daneModaluZastepstwa.data;
+const klasa = daneModaluZastepstwa.klasa;
+
+const klucz = `lekcje_${klasa}`;
+const lekcje = JSON.parse(localStorage.getItem(klucz)) || [];
+
+  // Usuwamy wcześniejszy wpis z tego dnia dla tej klasy.
+  const pozostaleLekcje = lekcje.filter(l =>
+    !(l.klasa === klasa && l.data === data)
+  );
+
+  pozostaleLekcje.push({
+
+    data: data,
+    klasa: klasa,
+
+    temat: temat,
+    tematZListy: tematZListy,
+
+    opis: "",
+
+    status: "zastepstwo",
+
+    zastepcy: [nauczyciel],
+zastepca: nauczyciel,
+
+    frekwencja: []
+
+  });
+
+  localStorage.setItem(klucz, JSON.stringify(pozostaleLekcje));
+
+  zamknijModalZastepstwa();
+
+  pokazPlan(new Date(data + "T12:00:00"));
+
+  pokazPowiadomienie(
+    "Zastępstwo zapisane",
+    `${klasa} – ${temat} · ${nauczyciel}`
+  );
+}
+
+
 function wykonajAkcje(akcja, klasa, data) {
+
   if (akcja === "otworz") {
+
     otworzLekcje(klasa, data);
+
+  } else if (akcja === "edytuj") {
+
+    edytujLekcjeZPlanu(klasa, data);
+
+  } else if (akcja === "usun-wpis") {
+
+    usunWpisIOdwolaj(klasa, data);
+
   } else if (akcja === "zobacz") {
-    otworzLekcje(klasa, data, true); // Otwiera w trybie podglądu (tylko do odczytu)
+
+    otworzLekcje(klasa, data, true);
+
   } else if (akcja === "odwolaj") {
+
     odwolajLekcje(klasa, data);
-  } else if (akcja === "zastepstwo") {
-    zastepstwoLekcji(klasa, data);
+
+ } else if (akcja === "zastepstwo") {
+    otworzModalZastepstwa(klasa, data);
+
   } else if (akcja === "zakoncz") {
+
     zakonczKlaseInterfejs(klasa);
+
   } else if (akcja === "przywroc") {
+
     przywrocKlaseInterfejs(klasa);
+
   }
 }
 
@@ -2463,7 +3151,108 @@ document.getElementById("data-plan").addEventListener("change", e => {
 	
 	
 	
+	<!-- ===== MODAL ZASTĘPSTWA ===== -->
+
+<div id="modal-zastepstwa">
+  <div class="modal-zawartosc">
+
+    <div class="modal-naglowek">
+      <h2>Zastępstwo</h2>
+      <button class="modal-zamknij"
+              type="button"
+              onclick="zamknijModalZastepstwa()">×</button>
+    </div>
+
+    <div class="modal-opis" id="modal-zastepstwa-opis"></div>
+
+    <h3>Rodzaj zastępstwa</h3>
+
+    <div class="modal-rodzaje">
+
+      <button type="button"
+              class="modal-rodzaj"
+              id="rodzaj-z-tematem"
+              onclick="ustawRodzajZastepstwa('temat')">
+        <strong>Z zaplanowanym tematem</strong>
+        <small>Wybierz temat z programu nauczania oraz określ go jako zrealizowanego.</small>
+      </button>
+
+      <button type="button"
+              class="modal-rodzaj"
+              id="rodzaj-bez-tematu"
+              onclick="ustawRodzajZastepstwa('bez-tematu')">
+        <strong>Bez zaplanowanego tematu</strong>
+        <small>Wpisz zastępstwo bez tematu lub z krótkim opisem.</small>
+      </button>
+
+    </div>
+
+    <div id="modal-pole-tematu" style="display:none;">
+  <div class="modal-sekcja">
+    <h3>Lista tematów</h3>
+
+    <select id="modal-temat-select">
+      <option value="">— Wybierz temat z listy —</option>
+    </select>
 	
+	<button type="button" onclick="podpowiedzTematZastepstwa()" style="margin-top:10px;">
+  ↻ Podpowiedz temat zastępstwa
+</button>
+
+  </div>
+</div>
+
+<div id="modal-pole-wlasnego-tematu" style="display:none;">
+  <div class="modal-sekcja">
+    <h3>(opcjonalnie) Dodaj informację dla nauczyciela:</h3>
+    <textarea
+      id="modal-wlasny-temat"
+      rows="3"
+      placeholder="Wpisz informację dla nauczyciela ..."></textarea>
+  </div>
+</div>
+
+
+    <div class="modal-sekcja">
+  <h3>Nauczyciel prowadzący zastępstwo</h3>
+
+  <select id="modal-nauczyciel">
+    <option value="">— Wybierz nauczyciela —</option>
+    <option value="Patryk Prosiak">Patryk Prosiak (Matematyka, Fizyka)</option>
+    <option value="Julia Bośniak">Julia Bośniak (Chemia)</option>
+    <option value="Martyna Wilska">Martyna Wilska (Edukacja dla bezpieczeństwa, Doradztwo zawodowe)</option>
+    <option value="Maja Oloj">Maja Oloj (Informatyka, Język angielski)</option>
+    <option value="Justyna Born">Justyna Born (Język angielski)</option>
+    <option value="Patrycja Mińska">Patrycja Mińska (Muzyka, Świetlica)</option>
+    <option value="Agata Majewska">Agata Majewska (Katachetka religii)</option>
+    <option value="Maciej Bojnek">Maciej Bojnek (Historia, Wiedza o społeczeństwie)</option>
+    <option value="Anna Łezka">Anna Łezka (Język polski, Matematyka)</option>
+    <option value="Maria Oksejska">Maria Oksejska (Język niemiecki)</option>
+    <option value="Zuzanna Filipińska">Zuzanna Filipińska (Język hiszpański)</option>
+    <option value="Julia Komuniak">Julia Komuniak (Język francuski)</option>
+    <option value="Krzysztof Sowa">Krzysztof Sowa (Wychowanie fizyczne)</option>
+    <option value="Paweł Krak">Paweł Krak (Wychowanie fizyczne)</option>
+    <option value="Milena Bośniak">Milena Bośniak (Plastyka, Technika)</option>
+    <option value="Martyna Polecsa">Martyna Polecsa (Geografia)</option>
+    <option value="Pomela Muk">Pomela Muk (Biologia, Przyroda)</option>
+    <option value="Piotr Rejmentowski">Piotr Rejmentowski (Język piotrowski)</option>
+  </select>
+</div>
+
+    <div class="modal-stopka">
+      <button type="button" onclick="zamknijModalZastepstwa()">
+        Anuluj
+      </button>
+
+      <button type="button"
+              class="modal-zapisz"
+              onclick="zapiszModalZastepstwa()">
+        Zapisz zastępstwo
+      </button>
+    </div>
+
+  </div>
+</div>
 	
 	
 	
