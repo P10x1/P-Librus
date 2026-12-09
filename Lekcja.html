@@ -1566,25 +1566,46 @@ function pokazFrekwencje(klasa) {
   uczniowie[klasa].forEach((uczen, index) => {
     const ocenyUcznia = ocenyKlasy.filter(o => o.uczen === uczen);
 
-    const ocenyHTML = ocenyUcznia.map(o => {
+    const renderujKafelekOceny = (o) => {
       const typ = o.typ || "Inne";
-      const klasaTypu = "typ-" + typ.replace(/\s/g, "");
+      const klasaTypu = "typ-" + typ.replace(/\s+/g, "");
       const wartosc = escapeOcenyHtml(o.ocena);
       const bezpiecznyTyp = escapeOcenyHtml(typ);
       const data = escapeOcenyHtml(o.data || "Brak daty");
-      const komentarz = escapeOcenyHtml(
-        o.komentarz || "Brak komentarza"
-      );
+      const komentarz = escapeOcenyHtml(o.komentarz || "Brak komentarza");
+      const wykluczonaKlasa = o.wliczana === false ? " wykluczona" : "";
 
       return `
-        <span class="grade ${klasaTypu}"
+        <span class="grade ${klasaTypu}${wykluczonaKlasa}"
           data-typ="${bezpiecznyTyp}"
           data-data="${data}"
           data-komentarz="${komentarz}">
-          ${wartosc}${typ.toLowerCase() === "poprawa" ? "*" : ""}
+          ${wartosc}
         </span>
       `;
-    }).join("");
+    };
+
+    const ocenyHTML = ocenyUcznia
+      .filter(o => !o.poprawiaId)
+      .map(o => {
+        const poprawa = o.id
+          ? ocenyUcznia.find(x => x.poprawiaId === o.id)
+          : null;
+
+        if (poprawa) {
+          return `
+            <span class="grade-bracket">
+              <span>[</span>
+              ${renderujKafelekOceny(o)}
+              ${renderujKafelekOceny(poprawa)}
+              <span>]</span>
+            </span>
+          `;
+        }
+
+        return renderujKafelekOceny(o);
+      })
+      .join("");
 
     const tr = document.createElement("tr");
 
