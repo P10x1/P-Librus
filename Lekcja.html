@@ -838,6 +838,47 @@ footer p {
   }
 }
 
+.temat-ikona {
+  display: inline-block;
+  width: 22px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: bold;
+  vertical-align: middle;
+}
+
+.temat-w {
+  display: inline-block;
+  width: 16px;
+  margin-left: 4px;
+  color: #345b78;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: help;
+  vertical-align: middle;
+}
+
+#tabela-planu td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.temat-ikona {
+  display: inline-block;
+  width: 22px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: bold;
+  vertical-align: middle;
+}
+
+.temat-ikona.zielony {
+  color: #198754;
+}
+
+.temat-ikona.czerwony {
+  color: #dc3545;
+}
 </style>
 </head>
 <body>
@@ -966,12 +1007,13 @@ footer p {
   <table id="tabela-planu" class="modern-table">
     <thead>
       <tr>
-        <th>Nr lekcji</th>
-        <th>Klasa</th>
-        <th>Temat</th>
-        <th>Status</th>
-        <th>Akcje</th>
-      </tr>
+  <th>Numer lekcji</th>
+  <th>Zajęcia lekcyjne</th>
+  <th>Temat</th>
+  <th>Frekwencja</th>
+  <th>Status</th>
+  <th>Akcje</th>
+</tr>
     </thead>
     <tbody></tbody>
   </table>
@@ -2527,6 +2569,19 @@ function pobierzZakonczoneKlasy() {
 // 🔸 Klasy nieregularne (pojawiają się tylko w określone dni)
 const nieregularneKlasy = {
   };
+  
+  function obliczFrekwencjePlanu(lekcja) {
+  if (!lekcja || !Array.isArray(lekcja.frekwencja) || !lekcja.frekwencja.length) {
+    return "—";
+  }
+
+  const obecni = lekcja.frekwencja.filter(f =>
+    f.status === "Obecność" || f.status === "Spóźnienie"
+  ).length;
+
+  const nieobecni = lekcja.frekwencja.length - obecni;
+return `${obecni}/${nieobecni}`;
+}
 
 function pokazPlan(date) {
   const tabela = document.getElementById("tabela-planu").querySelector("tbody");
@@ -2549,7 +2604,7 @@ function pokazPlan(date) {
   if (sprawdzanaData < poczatekSemestru || sprawdzanaData > koniecSemestru) {
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td colspan="5" style="text-align: center; color: #888; font-style: italic; padding: 20px;">
+      <td colspan="6" style="text-align: center; color: #888; font-style: italic; padding: 20px;">
         ⚠️ Wybrana data jest poza semestrem szkoły. Jeżeli lekcje nie pojawiają się ponownie, skontaktuj się z administratorem szkoły.
       </td>
     `;
@@ -2588,6 +2643,9 @@ function pokazPlan(date) {
       : "—";
 
     const status = wpisana ? wpisana.status : "normalna";
+	const tematIstnieje = !!(wpisana && wpisana.temat && wpisana.temat.trim());
+const tematTooltip = tematIstnieje ? temat : "";
+const frekwencjaTekst = obliczFrekwencjePlanu(wpisana);
     
     // Pobieramy aktualną listę z localStorage
     const aktualnieZakonczone = pobierzZakonczoneKlasy();
@@ -2659,12 +2717,18 @@ if (czyZakonczona) {
       (czyOdwolana ? "status-odwolana" : (status === "zastepstwo" ? "status-zastepstwo" : "status-normalna"));
 
     tr.innerHTML = `
-      <td>${poz.nr}</td>
-      <td>${klasa}</td>
-      <td>${temat}</td>
-      <td><span class="status-label ${klasaStatusu}">${statusWidoczny}</span></td>
-      <td>${selectHtml}</td>
-    `;
+  <td>${poz.nr}</td>
+  <td>${klasa}</td>
+  <td>
+    <span class="temat-ikona ${tematIstnieje ? "zielony" : "czerwony"}">
+  ${tematIstnieje ? "✓" : "✕"}
+</span>
+    <span class="temat-w">${tematIstnieje ? `<span title="${escapeOcenyHtml(tematTooltip)}">W</span>` : ""}</span>
+  </td>
+  <td>${frekwencjaTekst}</td>
+  <td><span class="status-label ${klasaStatusu}">${statusWidoczny}</span></td>
+  <td>${selectHtml}</td>
+`;
     tabela.appendChild(tr);
   });
 
@@ -2674,19 +2738,25 @@ if (czyZakonczona) {
     .forEach(l => {
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td>${numer++}</td>
-        <td>${l.klasa}</td>
-        <td>${l.temat}</td>
-        <td><span class="status-label ${l.status === "zastepstwo" ? "status-zastepstwo" : (l.status === "odwołana" || l.status === "odwolana" ? "status-odwolana" : (l.status === "normalna" && Array.isArray(l.frekwencja) && l.frekwencja.length ? "status-wpisana" : "status-normalna"))}">${l.status === "zastepstwo" ? "Zastępstwo" : (l.status === "odwołana" || l.status === "odwolana" ? "odwołana" : (l.status === "normalna" && Array.isArray(l.frekwencja) && l.frekwencja.length ? "wpisana" : "normalna"))}</span></td>
-        <td>
-          <select class="akcja-select" onchange="wykonajAkcje(this.value, '${l.klasa}', '${dzienData}')">
-            <option value="">— wybierz —</option>
-            <option value="otworz">Edytuj lekcję</option>
-            <option value="odwolaj">Odwołaj</option>
-            <option value="zastepstwo">Zastępstwo</option>
-          </select>
-        </td>
-      `;
+  <td>${numer++}</td>
+  <td>${l.klasa}</td>
+  <td>
+    <span class="temat-ikona" title="${escapeOcenyHtml(l.temat || "")}">
+      ${l.temat && l.temat.trim() ? "✓" : "✕"}
+    </span>
+    ${l.temat && l.temat.trim() ? `<span class="temat-w" title="${escapeOcenyHtml(l.temat)}">W</span>` : ""}
+  </td>
+  <td>${obliczFrekwencjePlanu(l)}</td>
+  <td><span class="status-label ${l.status === "zastepstwo" ? "status-zastepstwo" : (l.status === "odwołana" || l.status === "odwolana" ? "status-odwolana" : (l.status === "normalna" && Array.isArray(l.frekwencja) && l.frekwencja.length ? "status-wpisana" : "status-normalna"))}">${l.status === "zastepstwo" ? "Zastępstwo" : (l.status === "odwołana" || l.status === "odwolana" ? "odwołana" : (l.status === "normalna" && Array.isArray(l.frekwencja) && l.frekwencja.length ? "wpisana" : "normalna"))}</span></td>
+  <td>
+    <select class="akcja-select" onchange="wykonajAkcje(this.value, '${l.klasa}', '${dzienData}')">
+      <option value="">— wybierz —</option>
+      <option value="otworz">Edytuj lekcję</option>
+      <option value="odwolaj">Odwołaj</option>
+      <option value="zastepstwo">Zastępstwo</option>
+    </select>
+  </td>
+`;
       tabela.appendChild(tr);
     });
 }
