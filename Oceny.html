@@ -1812,22 +1812,49 @@ if (standardoweOceny.length > 0) {
   srednia = modyfikatorySredniej.toFixed(2);
 }
 
-    const ocenyHTML = biezace.map(o => {
-  const idx = ocenyUcznia.indexOf(o);
-  const klasaTypu = `typ-${o.typ.replace(/\s/g, '')}`;
-  const isWykluczona = o.wliczana === false;
+    
+const ocenyHTML = biezace
+  .filter(o => !o.poprawiaId)
+  .map(o => {
+    const idx = ocenyUcznia.indexOf(o);
+    const klasaTypu = `typ-${o.typ.replace(/\s/g, '')}`;
+    const isWykluczona = o.wliczana === false;
 
-  return `
-    <span class="grade ${klasaTypu} ${isWykluczona ? 'wykluczona' : ''}"
-      data-typ="${o.typ}"
-      data-komentarz="${o.komentarz || 'Brak komentarza'}"
-      data-data="${o.data || ''}"
-      style="cursor:pointer;"
-      onclick="edytujOcene('${klasa}', '${uczen}', ${idx})"
-      oncontextmenu="przełączWliczanieOceny('${klasa}', '${uczen}', ${idx}, event)">
-      ${o.ocena}${o.typ.toLowerCase() === 'poprawa' ? '*' : ''}
-    </span>`;
-}).join(' ');
+    const pokazOcene = (ocena, indeks) => {
+      const typOceny = `typ-${ocena.typ.replace(/\s/g, '')}`;
+      const wykluczona = ocena.wliczana === false;
+
+      return `
+        <span class="grade ${typOceny} ${wykluczona ? 'wykluczona' : ''}"
+          data-typ="${ocena.typ}"
+          data-komentarz="${ocena.komentarz || 'Brak komentarza'}"
+          data-data="${ocena.data || ''}"
+          style="cursor:pointer;"
+          onclick="edytujOcene('${klasa}', '${uczen}', ${indeks})"
+          oncontextmenu="przełączWliczanieOceny('${klasa}', '${uczen}', ${indeks}, event)">
+          ${ocena.ocena}
+        </span>`;
+    };
+
+    const poprawa = o.id
+      ? ocenyUcznia.find(x => x.poprawiaId === o.id)
+      : null;
+
+    if (poprawa) {
+      const indeksPoprawy = ocenyUcznia.indexOf(poprawa);
+
+      return `
+        <span style="display:inline-flex; align-items:center; gap:2px;">
+          <span>[</span>
+          ${pokazOcene(o, idx)}
+          ${pokazOcene(poprawa, indeksPoprawy)}
+          <span>]</span>
+        </span>`;
+    }
+
+    return pokazOcene(o, idx);
+  }).join(' ');
+
 
     const podsumowanieHTML = (rekord) => rekord
       ? `<span class="grade typ-${rekord.typ.replace(/\s/g, '')}"
