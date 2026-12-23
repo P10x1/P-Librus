@@ -164,17 +164,19 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f4f6;color:#3
   <label>Rola nadawcy</label>
   <select id="senderRole" onchange="loadSenders()">
     <option value="">— wybierz —</option>
-    <option value="Sekretariat">Sekretariat</option>
-    <option value="Nauczyciel">Nauczyciel</option>
-    <option value="Wychowawca">Wychowawca</option>
-    <option value="Pedagog">Pedagog/Psycholog</option>
-    <option value="Dyrektor">Dyrektor</option>
-    <option value="Klasa_6D">Klasa 6D</option>
-    <option value="Klasa_6E">Klasa 6E</option>
-    <option value="Klasa_7A">Klasa 7A</option>
-    <option value="Klasa_7B">Klasa 7B</option>
-    <option value="Klasa_1F">Klasa 1F</option>
-    <option value="Klasa_2C">Klasa 2C</option>
+  <option value="Sekretariat">Sekretariat</option>
+  <option value="Nauczyciel">Nauczyciel</option>
+  <option value="Wychowawca">Wychowawca</option>
+  <option value="Pedagog">Pedagog/Psycholog</option>
+  <option value="Dyrektor">Dyrektor</option>
+  <option value="Klasa_6G_SP">Klasa 6G SP</option>
+  <option value="Klasa_6H_SP">Klasa 6H SP</option>
+  <option value="Klasa_7D_SP">Klasa 7D SP</option>
+  <option value="Klasa_7E_SP">Klasa 7E SP</option>
+  <option value="Klasa_8A_SP">Klasa 8A SP</option>
+  <option value="Klasa_8B_SP">Klasa 8B SP</option>
+  <option value="Klasa_2F_LO">Klasa 2F LO</option>
+  <option value="Klasa_3C_LO">Klasa 3C LO</option>
   </select>
 
   <label style="margin-top:10px">Osoba</label>
@@ -202,6 +204,7 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f4f6;color:#3
 </main>
 </div>
 
+```html
 <!-- MODAL ODBIORCÓW -->
 <div class="modal" id="modal">
 <div class="modal-box">
@@ -213,12 +216,14 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f4f6;color:#3
 <input type="checkbox" onchange="toggleAll(this)"> Wychowawcy
 </div>
 <ul>
-<li><label><input type="checkbox" value="Julia Bośniak (6D)"> Julia Bośniak (6D)</label></li>
-<li><label><input type="checkbox" value="Anna Łezka (6E)"> Anna Łezka (6E)</label></li>
-<li><label><input type="checkbox" value="Paweł Krak (7A)"> Paweł Krak (7A)</label></li>
-<li><label><input type="checkbox" value="Krzysztof Sowa (7B)"> Krzysztof Sowa (7B)</label></li>
-<li><label><input type="checkbox" value="Patryk Prosiak (1F)"> Patryk Prosiak (1F)</label></li>
-<li><label><input type="checkbox" value="Maria Oksejska (2C)"> Maria Oksejska (2C)</label></li>
+<li><label><input type="checkbox" value="Julia Bośniak (6G SP)"> Julia Bośniak (6G SP)</label></li>
+<li><label><input type="checkbox" value="Anna Łezka (6H SP)"> Anna Łezka (6H SP)</label></li>
+<li><label><input type="checkbox" value="Paweł Krak (7D SP)"> Paweł Krak (7D SP)</label></li>
+<li><label><input type="checkbox" value="Krzysztof Sowa (7E SP)"> Krzysztof Sowa (7E SP)</label></li>
+<li><label><input type="checkbox" value="Patryk Prosiak (8A SP)"> Patryk Prosiak (8A SP)</label></li>
+<li><label><input type="checkbox" value="Maria Oksejska (8B SP)"> Maria Oksejska (8B SP)</label></li>
+<li><label><input type="checkbox" value="Patryk Prosiak (2F LO)"> Patryk Prosiak (2F LO)</label></li>
+<li><label><input type="checkbox" value="Maria Oksejska (3C LO)"> Maria Oksejska (3C LO)</label></li>
 </ul>
 </div>
 
@@ -282,8 +287,6 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f4f6;color:#3
 </ul>
 </div>
 
-
-
 <div class="group">
 <div class="group-header" onclick="toggleGroup(this)">
 <input type="checkbox" onchange="toggleAll(this)"> Firma P-Librus Pomoc Techniczna
@@ -293,114 +296,152 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f4f6;color:#3
 </ul>
 </div>
 
-
-
+<!-- 6G SP -->
 <div class="group">
-  <div class="group-header" onclick="toggleGroup(this)">
-    <input type="checkbox" onchange="toggleAll(this)"> 6D
-  </div>
-  <ul>
-    <li><label><input type="checkbox" value="Jagoda Wiktorowicz"> Jagoda Wiktorowicz</label></li>
-    <li><label><input type="checkbox" value="Lena Pikura"> Lena Pikura</label></li>
-    <li><label><input type="checkbox" value="Szymon Wiktorowicz"> Szymon Wiktorowicz</label></li>
-    <li><label><input type="checkbox" value="Antoni Pikura"> Antoni Pikura</label></li>
-    <li><label><input type="checkbox" value="Rodzic Jagody Wiktorowicz"> Rodzic Jagody Wiktorowicz</label></li>
-    <li><label><input type="checkbox" value="Rodzic Leny Pikura"> Rodzic Leny Pikura</label></li>
-    <li><label><input type="checkbox" value="Rodzic Szymona Wiktorowicz"> Rodzic Szymona Wiktorowicz</label></li>
-    <li><label><input type="checkbox" value="Rodzic Antoniego Pikura"> Rodzic Antoniego Pikura</label></li>
-  </ul>
+<div class="group-header" onclick="toggleGroup(this)">
+<input type="checkbox" onchange="toggleAll(this)"> 6G SP
+</div>
+<ul>
+<li><label><input type="checkbox" value="Amelia Bukowińska"> Amelia Bukowińska</label></li>
+<li><label><input type="checkbox" value="Krzysztof Krukowski"> Krzysztof Krukowski</label></li>
+<li><label><input type="checkbox" value="Aleksandra Wol"> Aleksandra Wol</label></li>
+<li><label><input type="checkbox" value="Alicja Molińska"> Alicja Molińska</label></li>
+<li><label><input type="checkbox" value="Rodzic Amelii Bukowińskiej"> Rodzic Amelii Bukowińskiej</label></li>
+<li><label><input type="checkbox" value="Rodzic Krzysztofa Krukowskiego"> Rodzic Krzysztofa Krukowskiego</label></li>
+<li><label><input type="checkbox" value="Rodzic Aleksandry Wol"> Rodzic Aleksandry Wol</label></li>
+<li><label><input type="checkbox" value="Rodzic Alicji Molińskiej"> Rodzic Alicji Molińskiej</label></li>
+</ul>
 </div>
 
+<!-- 6H SP -->
 <div class="group">
-  <div class="group-header" onclick="toggleGroup(this)">
-    <input type="checkbox" onchange="toggleAll(this)"> 6E
-  </div>
-  <ul>
-    <li><label><input type="checkbox" value="Amelia Wolińska"> Amelia Wolińska</label></li>
-    <li><label><input type="checkbox" value="Juliusz Borowski"> Juliusz Borowski</label></li>
-    <li><label><input type="checkbox" value="Paweł Kolski"> Paweł Kolski</label></li>
-    <li><label><input type="checkbox" value="Antonina Mok"> Antonina Mok</label></li>
-    <li><label><input type="checkbox" value="Rodzic Amelii Wolińskiej"> Rodzic Amelii Wolińskiej</label></li>
-    <li><label><input type="checkbox" value="Rodzic Juliusza Borowskiego"> Rodzic Juliusza Borowskiego</label></li>
-    <li><label><input type="checkbox" value="Rodzic Pawła Kolskiego"> Rodzic Pawła Kolskiego</label></li>
-    <li><label><input type="checkbox" value="Rodzic Antoniny Mok"> Rodzic Antoniny Mok</label></li>
-  </ul>
+<div class="group-header" onclick="toggleGroup(this)">
+<input type="checkbox" onchange="toggleAll(this)"> 6H SP
+</div>
+<ul>
+<li><label><input type="checkbox" value="Patrycja Szewska"> Patrycja Szewska</label></li>
+<li><label><input type="checkbox" value="Krystyna Piętryszka"> Krystyna Piętryszka</label></li>
+<li><label><input type="checkbox" value="Karol Soliński"> Karol Soliński</label></li>
+<li><label><input type="checkbox" value="Antonina Wolska"> Antonina Wolska</label></li>
+<li><label><input type="checkbox" value="Rodzic Patrycji Szewskiej"> Rodzic Patrycji Szewskiej</label></li>
+<li><label><input type="checkbox" value="Rodzic Krystyny Piętryszki"> Rodzic Krystyny Piętryszki</label></li>
+<li><label><input type="checkbox" value="Rodzic Karola Solińskiego"> Rodzic Karola Solińskiego</label></li>
+<li><label><input type="checkbox" value="Rodzic Antoniny Wolskiej"> Rodzic Antoniny Wolskiej</label></li>
+</ul>
 </div>
 
+<!-- 7D SP -->
 <div class="group">
-  <div class="group-header" onclick="toggleGroup(this)">
-    <input type="checkbox" onchange="toggleAll(this)"> 7A
-  </div>
-  <ul>
-    <li><label><input type="checkbox" value="Maja Alryszewska"> Maja Alryszewska</label></li>
-    <li><label><input type="checkbox" value="Paweł Kosztuk"> Paweł Kosztuk</label></li>
-    <li><label><input type="checkbox" value="Filip Majewski"> Filip Majewski</label></li>
-    <li><label><input type="checkbox" value="Zuzanna Oksejska"> Zuzanna Oksejska</label></li>
-    <li><label><input type="checkbox" value="Antoni Wolski"> Antoni Wolski</label></li>
-    <li><label><input type="checkbox" value="Katarzyna Więczykowska"> Katarzyna Więczykowska</label></li>
-    <li><label><input type="checkbox" value="Rodzic Maji Alryszewskiej"> Rodzic Maji Alryszewskiej</label></li>
-    <li><label><input type="checkbox" value="Rodzic Pawła Kosztuka"> Rodzic Pawła Kosztuka</label></li>
-    <li><label><input type="checkbox" value="Rodzic Filipa Majewskiego"> Rodzic Filipa Majewskiego</label></li>
-    <li><label><input type="checkbox" value="Rodzic Zuzanny Oksejskiej"> Rodzic Zuzanny Oksejskiej</label></li>
-    <li><label><input type="checkbox" value="Rodzic Antoniego Wolskiego"> Rodzic Antoniego Wolskiego</label></li>
-    <li><label><input type="checkbox" value="Rodzic Katarzyny Więczykowskiej"> Rodzic Katarzyny Więczykowskiej</label></li>
-  </ul>
+<div class="group-header" onclick="toggleGroup(this)">
+<input type="checkbox" onchange="toggleAll(this)"> 7D SP
+</div>
+<ul>
+<li><label><input type="checkbox" value="Jagoda Wiktorowicz"> Jagoda Wiktorowicz</label></li>
+<li><label><input type="checkbox" value="Szymon Wiktorowicz"> Szymon Wiktorowicz</label></li>
+<li><label><input type="checkbox" value="Lena Pikura"> Lena Pikura</label></li>
+<li><label><input type="checkbox" value="Antoni Pikura"> Antoni Pikura</label></li>
+<li><label><input type="checkbox" value="Rodzic Jagody Wiktorowicz"> Rodzic Jagody Wiktorowicz</label></li>
+<li><label><input type="checkbox" value="Rodzic Szymona Wiktorowicza"> Rodzic Szymona Wiktorowicza</label></li>
+<li><label><input type="checkbox" value="Rodzic Leny Pikury"> Rodzic Leny Pikury</label></li>
+<li><label><input type="checkbox" value="Rodzic Antoniego Pikury"> Rodzic Antoniego Pikury</label></li>
+</ul>
 </div>
 
+<!-- 7E SP -->
 <div class="group">
-  <div class="group-header" onclick="toggleGroup(this)">
-    <input type="checkbox" onchange="toggleAll(this)"> 7B
-  </div>
-  <ul>
-    <li><label><input type="checkbox" value="Amelia Krzyk"> Amelia Krzyk</label></li>
-    <li><label><input type="checkbox" value="Aleksandra Kruk"> Aleksandra Kruk</label></li>
-    <li><label><input type="checkbox" value="Maciej Limonka"> Maciej Limonka</label></li>
-    <li><label><input type="checkbox" value="Natan Toleński"> Natan Toleński</label></li>
-    <li><label><input type="checkbox" value="Patryk Drążek"> Patryk Drążek</label></li>
-    <li><label><input type="checkbox" value="Julia Beskidska"> Julia Beskidska</label></li>
-    <li><label><input type="checkbox" value="Rodzic Amelii Krzyk"> Rodzic Amelii Krzyk</label></li>
-    <li><label><input type="checkbox" value="Rodzic Aleksandry Kruk"> Rodzic Aleksandry Kruk</label></li>
-    <li><label><input type="checkbox" value="Rodzic Macieja Limonki"> Rodzic Macieja Limonki</label></li>
-    <li><label><input type="checkbox" value="Rodzic Natana Toleńskiego"> Rodzic Natana Toleńskiego</label></li>
-    <li><label><input type="checkbox" value="Rodzic Patryka Drążek"> Rodzic Patryka Drążek</label></li>
-    <li><label><input type="checkbox" value="Rodzic Julii Beskidskiej"> Rodzic Julii Beskidskiej</label></li>
-  </ul>
+<div class="group-header" onclick="toggleGroup(this)">
+<input type="checkbox" onchange="toggleAll(this)"> 7E SP
+</div>
+<ul>
+<li><label><input type="checkbox" value="Amelia Wolińska"> Amelia Wolińska</label></li>
+<li><label><input type="checkbox" value="Juliusz Borowski"> Juliusz Borowski</label></li>
+<li><label><input type="checkbox" value="Paweł Kolski"> Paweł Kolski</label></li>
+<li><label><input type="checkbox" value="Antonina Mok"> Antonina Mok</label></li>
+<li><label><input type="checkbox" value="Rodzic Amelii Wolińskiej"> Rodzic Amelii Wolińskiej</label></li>
+<li><label><input type="checkbox" value="Rodzic Juliusza Borowskiego"> Rodzic Juliusza Borowskiego</label></li>
+<li><label><input type="checkbox" value="Rodzic Pawła Kolskiego"> Rodzic Pawła Kolskiego</label></li>
+<li><label><input type="checkbox" value="Rodzic Antoniny Mok"> Rodzic Antoniny Mok</label></li>
+</ul>
 </div>
 
+<!-- 8A SP -->
 <div class="group">
-  <div class="group-header" onclick="toggleGroup(this)">
-    <input type="checkbox" onchange="toggleAll(this)"> 1F
-  </div>
-  <ul>
-    <li><label><input type="checkbox" value="Juliusz Lentacz"> Juliusz Lentacz</label></li>
-    <li><label><input type="checkbox" value="Karol Więczkowski"> Karol Więczkowski</label></li>
-    <li><label><input type="checkbox" value="Mia Żaczkiewicz"> Mia Żaczkiewicz</label></li>
-    <li><label><input type="checkbox" value="Lena Żyźniewska"> Lena Żyźniewska</label></li>
-    <li><label><input type="checkbox" value="Rodzic Juliusza Lentacza"> Rodzic Juliusza Lentacza</label></li>
-    <li><label><input type="checkbox" value="Rodzic Karola Więczkowskiego"> Rodzic Karola Więczkowskiego</label></li>
-    <li><label><input type="checkbox" value="Rodzic Mii Żaczkiewicz"> Rodzic Mii Żaczkiewicz</label></li>
-    <li><label><input type="checkbox" value="Rodzic Leny Żyźniewskiej"> Rodzic Leny Żyźniewskiej</label></li>
-  </ul>
+<div class="group-header" onclick="toggleGroup(this)">
+<input type="checkbox" onchange="toggleAll(this)"> 8A SP
+</div>
+<ul>
+<li><label><input type="checkbox" value="Maja Alryszewska"> Maja Alryszewska</label></li>
+<li><label><input type="checkbox" value="Paweł Kosztuk"> Paweł Kosztuk</label></li>
+<li><label><input type="checkbox" value="Filip Majewski"> Filip Majewski</label></li>
+<li><label><input type="checkbox" value="Zuzanna Okejska"> Zuzanna Okejska</label></li>
+<li><label><input type="checkbox" value="Katarzyna Więczykowska"> Katarzyna Więczykowska</label></li>
+<li><label><input type="checkbox" value="Antoni Wolski"> Antoni Wolski</label></li>
+<li><label><input type="checkbox" value="Rodzic Maji Alryszewskiej"> Rodzic Maji Alryszewskiej</label></li>
+<li><label><input type="checkbox" value="Rodzic Pawła Kosztuka"> Rodzic Pawła Kosztuka</label></li>
+<li><label><input type="checkbox" value="Rodzic Filipa Majewskiego"> Rodzic Filipa Majewskiego</label></li>
+<li><label><input type="checkbox" value="Rodzic Zuzanny Okejskej"> Rodzic Zuzanny Okejskej</label></li>
+<li><label><input type="checkbox" value="Rodzic Katarzyny Więczykowskiej"> Rodzic Katarzyny Więczykowskiej</label></li>
+<li><label><input type="checkbox" value="Rodzic Antoniego Wolskiego"> Rodzic Antoniego Wolskiego</label></li>
+</ul>
 </div>
 
+<!-- 8B SP -->
 <div class="group">
-  <div class="group-header" onclick="toggleGroup(this)">
-    <input type="checkbox" onchange="toggleAll(this)"> 2C
-  </div>
-  <ul>
-    <li><label><input type="checkbox" value="Kacper Chmurkowski"> Kacper Chmurkowski</label></li>
-    <li><label><input type="checkbox" value="Krystyna Kolewska"> Krystyna Kolewska</label></li>
-    <li><label><input type="checkbox" value="Patrycja Kowalska"> Patrycja Kowalska</label></li>
-    <li><label><input type="checkbox" value="Aleksander Borowski"> Aleksander Borowski</label></li>
-    <li><label><input type="checkbox" value="Martyna Pieprz"> Martyna Pieprz</label></li>
-    <li><label><input type="checkbox" value="Oliwier Brzęczyszczykiewicz"> Oliwier Brzęczyszczykiewicz</label></li>
-    <li><label><input type="checkbox" value="Rodzic Kacpra Chmurkowskiego"> Rodzic Kacpra Chmurkowskiego</label></li>
-    <li><label><input type="checkbox" value="Rodzic Krystyny Kolewskiej"> Rodzic Krystyny Kolewskiej</label></li>
-    <li><label><input type="checkbox" value="Rodzic Patrycji Kowalskiej"> Rodzic Patrycji Kowalskiej</label></li>
-    <li><label><input type="checkbox" value="Rodzic Aleksandra Borowskiego"> Rodzic Aleksandra Borowskiego</label></li>
-    <li><label><input type="checkbox" value="Rodzic Martyny Pieprz"> Rodzic Martyny Pieprz</label></li>
-    <li><label><input type="checkbox" value="Rodzic Oliwiera Brzęczyszczykiewicz"> Rodzic Oliwiera Brzęczyszczykiewicz</label></li>
-  </ul>
+<div class="group-header" onclick="toggleGroup(this)">
+<input type="checkbox" onchange="toggleAll(this)"> 8B SP
+</div>
+<ul>
+<li><label><input type="checkbox" value="Amelia Krzyk"> Amelia Krzyk</label></li>
+<li><label><input type="checkbox" value="Aleksandra Kruk"> Aleksandra Kruk</label></li>
+<li><label><input type="checkbox" value="Maciej Limonka"> Maciej Limonka</label></li>
+<li><label><input type="checkbox" value="Natan Toleński"> Natan Toleński</label></li>
+<li><label><input type="checkbox" value="Patryk Drążek"> Patryk Drążek</label></li>
+<li><label><input type="checkbox" value="Julia Beskidska"> Julia Beskidska</label></li>
+<li><label><input type="checkbox" value="Rodzic Amelii Krzyk"> Rodzic Amelii Krzyk</label></li>
+<li><label><input type="checkbox" value="Rodzic Aleksandry Kruk"> Rodzic Aleksandry Kruk</label></li>
+<li><label><input type="checkbox" value="Rodzic Macieja Limonki"> Rodzic Macieja Limonki</label></li>
+<li><label><input type="checkbox" value="Rodzic Natana Toleńskiego"> Rodzic Natana Toleńskiego</label></li>
+<li><label><input type="checkbox" value="Rodzic Patryka Drążka"> Rodzic Patryka Drążka</label></li>
+<li><label><input type="checkbox" value="Rodzic Julii Beskidzkiej"> Rodzic Julii Beskidzkiej</label></li>
+</ul>
+</div>
+
+<!-- 2F LO -->
+<div class="group">
+<div class="group-header" onclick="toggleGroup(this)">
+<input type="checkbox" onchange="toggleAll(this)"> 2F LO
+</div>
+<ul>
+<li><label><input type="checkbox" value="Juliusz Lentacz"> Juliusz Lentacz</label></li>
+<li><label><input type="checkbox" value="Karol Więczkowski"> Karol Więczkowski</label></li>
+<li><label><input type="checkbox" value="Mia Żaczkiewicz"> Mia Żaczkiewicz</label></li>
+<li><label><input type="checkbox" value="Lena Żyźniewska"> Lena Żyźniewska</label></li>
+<li><label><input type="checkbox" value="Rodzic Juliusza Lentacza"> Rodzic Juliusza Lentacza</label></li>
+<li><label><input type="checkbox" value="Rodzic Karola Więczkowskiego"> Rodzic Karola Więczkowskiego</label></li>
+<li><label><input type="checkbox" value="Rodzic Mii Żaczkiewicz"> Rodzic Mii Żaczkiewicz</label></li>
+<li><label><input type="checkbox" value="Rodzic Leny Żyźniewskiej"> Rodzic Leny Żyźniewskiej</label></li>
+</ul>
+</div>
+
+<!-- 3C LO -->
+<div class="group">
+<div class="group-header" onclick="toggleGroup(this)">
+<input type="checkbox" onchange="toggleAll(this)"> 3C LO
+</div>
+<ul>
+<li><label><input type="checkbox" value="Kacper Chmurkowski"> Kacper Chmurkowski</label></li>
+<li><label><input type="checkbox" value="Krystyna Kolewska"> Krystyna Kolewska</label></li>
+<li><label><input type="checkbox" value="Patrycja Kowalska"> Patrycja Kowalska</label></li>
+<li><label><input type="checkbox" value="Aleksander Piotrowski"> Aleksander Piotrowski</label></li>
+<li><label><input type="checkbox" value="Martyna Pieprz"> Martyna Pieprz</label></li>
+<li><label><input type="checkbox" value="Oliwier Brzęczyszczykiewicz"> Oliwier Brzęczyszczykiewicz</label></li>
+<li><label><input type="checkbox" value="Rodzic Kacpra Chmurkowskiego"> Rodzic Kacpra Chmurkowskiego</label></li>
+<li><label><input type="checkbox" value="Rodzic Krystyny Kolewskiej"> Rodzic Krystyny Kolewskiej</label></li>
+<li><label><input type="checkbox" value="Rodzic Patrycji Kowalskiej"> Rodzic Patrycji Kowalskiej</label></li>
+<li><label><input type="checkbox" value="Rodzic Aleksandra Piotrowskiego"> Rodzic Aleksandra Piotrowskiego</label></li>
+<li><label><input type="checkbox" value="Rodzic Martyny Pieprz"> Rodzic Martyny Pieprz</label></li>
+<li><label><input type="checkbox" value="Rodzic Oliwiera Brzęczyszczykiewicza"> Rodzic Oliwiera Brzęczyszczykiewicza</label></li>
+</ul>
 </div>
 
 </div>
@@ -408,6 +449,7 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f4f6;color:#3
 <button onclick="closeModal()">ZAMKNIJ</button>
 </div>
 </div>
+```
 
 <script>
 let inbox = JSON.parse(localStorage.getItem('inbox') || '[]');
@@ -699,13 +741,15 @@ const peopleByRole = {
   Nauczyciel: [
     "Patryk Prosiak (Matematyka i Fizyka)", "Julia Bośniak (Chemia)", "Martyna Wilska (Edukacja dla bezpieczeństwa i doradztwo zawodowe)", "Maja Oloj (Informatyka i język angielski)", "Justyna Born (Język angielski)", "Patrycja Mińska (Muzyka)", "Agata Majewska (Religia)", "Maciej Bojnek (Historia, Wiedza o społeczeństwie)", "Anna Łezka (Język polski i matematyka)", "Maria Oksejska (Język niemiecki)", "Zuzanna Filipińska (Język hiszpański)", "Julia Komuniak (Język francuski)", "Krzysztof Sowa (Wychowanie fizyczne)", "Paweł Krak (Wychowanie fizyczne)", "Milena Bośniak (Plastyka i technika)", "Martyna Polecsa (Geografia)", "Pomela Muk (Biologia i przyroda)"
   ],
-  Wychowawca: [
-    "Julia Bośniak (6D)",
-    "Anna Łezka (6E)",
-    "Paweł Krak (7A)",
-    "Krzysztof Sowa (7B)",
-    "Patryk Prosiak (1F)",
-    "Maria Oksejska (2C)"
+    Wychowawca: [
+    "Julia Bośniak (6G SP)",
+    "Anna Łezka (6H SP)",
+    "Paweł Krak (7D SP)",
+    "Krzysztof Sowa (7E SP)",
+    "Patryk Prosiak (8A SP)",
+    "Maria Oksejska (8B SP)",
+    "Patryk Prosiak (2F LO)",
+    "Maria Oksejska (3C LO)"
   ],
   Pedagog: [
     "Pedagog szkolny",
@@ -715,17 +759,37 @@ const peopleByRole = {
     "Kuba Rejmentowski (Dyrektor)",
     "Maja Oloj (Wicedyrektor)"
   ],
-  Klasa_6D: [
+  Klasa_6G_SP: [
+    "Amelia Bukowińska",
+    "Krzysztof Krukowski",
+    "Aleksandra Wol",
+    "Alicja Molińska",
+    "Rodzic Amelii Bukowińskiej",
+    "Rodzic Krzysztofa Krukowskiego",
+    "Rodzic Aleksandry Wol",
+    "Rodzic Alicji Molińskiej"
+  ],
+  Klasa_6H_SP: [
+    "Patrycja Szewska",
+    "Krystyna Piętryszka",
+    "Karol Soliński",
+    "Antonina Wolska",
+    "Rodzic Patrycji Szewskiej",
+    "Rodzic Krystyny Piętryszki",
+    "Rodzic Karola Solińskiego",
+    "Rodzic Antoniny Wolskiej"
+  ],
+  Klasa_7D_SP: [
     "Jagoda Wiktorowicz",
-    "Lena Pikura",
     "Szymon Wiktorowicz",
+    "Lena Pikura",
     "Antoni Pikura",
     "Rodzic Jagody Wiktorowicz",
-    "Rodzic Leny Pikura",
-    "Rodzic Szymona Wiktorowicz",
-    "Rodzic Antoniego Pikura"
+    "Rodzic Szymona Wiktorowicza",
+    "Rodzic Leny Pikury",
+    "Rodzic Antoniego Pikury"
   ],
-  Klasa_6E: [
+  Klasa_7E_SP: [
     "Amelia Wolińska",
     "Juliusz Borowski",
     "Paweł Kolski",
@@ -735,21 +799,21 @@ const peopleByRole = {
     "Rodzic Pawła Kolskiego",
     "Rodzic Antoniny Mok"
   ],
-  Klasa_7A: [
+  Klasa_8A_SP: [
     "Maja Alryszewska",
     "Paweł Kosztuk",
     "Filip Majewski",
-    "Zuzanna Oksejska",
-    "Antoni Wolski",
+    "Zuzanna Okejska",
     "Katarzyna Więczykowska",
+    "Antoni Wolski",
     "Rodzic Maji Alryszewskiej",
     "Rodzic Pawła Kosztuka",
     "Rodzic Filipa Majewskiego",
-    "Rodzic Zuzanny Oksejskiej",
-    "Rodzic Antoniego Wolskiego",
-    "Rodzic Katarzyny Więczykowskiej"
+    "Rodzic Zuzanny Okejskej",
+    "Rodzic Katarzyny Więczykowskiej",
+    "Rodzic Antoniego Wolskiego"
   ],
-  Klasa_7B: [
+  Klasa_8B_SP: [
     "Amelia Krzyk",
     "Aleksandra Kruk",
     "Maciej Limonka",
@@ -760,10 +824,10 @@ const peopleByRole = {
     "Rodzic Aleksandry Kruk",
     "Rodzic Macieja Limonki",
     "Rodzic Natana Toleńskiego",
-    "Rodzic Patryka Drążek",
-    "Rodzic Julii Beskidskiej"
+    "Rodzic Patryka Drążka",
+    "Rodzic Julii Beskidzkiej"
   ],
-  Klasa_1F: [
+  Klasa_2F_LO: [
     "Juliusz Lentacz",
     "Karol Więczkowski",
     "Mia Żaczkiewicz",
@@ -773,19 +837,19 @@ const peopleByRole = {
     "Rodzic Mii Żaczkiewicz",
     "Rodzic Leny Żyźniewskiej"
   ],
-  Klasa_2C: [
+  Klasa_3C_LO: [
     "Kacper Chmurkowski",
     "Krystyna Kolewska",
     "Patrycja Kowalska",
-    "Aleksander Borowski",
+    "Aleksander Piotrowski",
     "Martyna Pieprz",
     "Oliwier Brzęczyszczykiewicz",
     "Rodzic Kacpra Chmurkowskiego",
     "Rodzic Krystyny Kolewskiej",
     "Rodzic Patrycji Kowalskiej",
-    "Rodzic Aleksandra Borowskiego",
+    "Rodzic Aleksandra Piotrowskiego",
     "Rodzic Martyny Pieprz",
-    "Rodzic Oliwiera Brzęczyszczykiewicz"
+    "Rodzic Oliwiera Brzęczyszczykiewicza"
   ],
 };
 
