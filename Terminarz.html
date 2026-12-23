@@ -50,6 +50,21 @@
     .event-wydarzenie { background: #2563EB !important; color: #ffffff !important; }     /* Niebieski */
     .event-egzamin-probny { background: #4C1D95 !important; color: #ffffff !important; } /* Ciemny fiolet */
     .event-egzamin-glowny { background: #581C87 !important; color: #ffffff !important; } /* Śliwkowy */
+	.event-wycieczka { background: #0F766E !important; }
+.event-konkurs { background: #B45309 !important; }
+.event-olimpiada { background: #6D28D9 !important; }
+.event-apel { background: #475569 !important; }
+.event-zebranie { background: #0369A1 !important; }
+.event-rada { background: #64748B !important; }
+.event-szkolenie { background: #0E7490 !important; }
+.event-administracyjne { background: #78716C !important; }
+.event-plakat { background: #0F766E !important; }
+.event-cyfrowy-test { background: #4338CA !important; }
+.event-x1 { background: #64748B !important; }
+.event-x2 { background: #64748B !important; }
+.event-x3 { background: #64748B !important; }
+.event-x4 { background: #64748B !important; }
+.event-x5 { background: #64748B !important; }
 
     /* NIEOBECNOŚĆ I ZASTĘPSTWO */
     .event-nieobecnosc { background: #FEE2E2 !important; color: #991B1B !important; border: 1px solid #FCA5A5; }
@@ -129,11 +144,71 @@
   </div>
 </div>
 
-<div class="box">
-  <div class="controls">
-    <select id="month-select"></select>
-    <select id="year-select"></select>
-  </div>
+<div class="controls">
+  <select id="month-select"></select>
+  <select id="year-select"></select>
+
+  <select id="filter-type" onchange="render()">
+    <option value="all">Wszystkie rodzaje wpisów</option>
+    <option value="nieobecnosc">Nieobecności nauczycieli</option>
+    <optgroup label="Kategorie podstawowe">
+      <option value="sprawdzian">Sprawdzian</option>
+      <option value="kartkowka">Kartkówka</option>
+      <option value="praca-klasowa">Praca klasowa</option>
+      <option value="odpowiedz">Odpowiedź ustna</option>
+      <option value="projekt">Projekt</option>
+      <option value="zaliczenie">Zaliczenie</option>
+    </optgroup>
+	<optgroup label="Inne kategorie podstawowe">
+  <option value="plakat">Plakat</option>
+  <option value="cyfrowy-test">Cyfrowy test sprawdzający</option>
+  <option value="x1">X1</option>
+  <option value="x2">X2</option>
+  <option value="x3">X3</option>
+  <option value="x4">X4</option>
+  <option value="x5">X5</option>
+</optgroup>
+    <optgroup label="Kategorie dodatkowe">
+      <option value="egzamin-probny">Egzamin próbny</option>
+      <option value="egzamin-glowny">Egzamin główny</option>
+      <option value="wydarzenie">Wydarzenie szkolne</option>
+      <option value="dzien-wolny">Dzień wolny szkoły</option>
+      <option value="wycieczka">Wycieczka szkolna</option>
+      <option value="konkurs">Konkurs</option>
+      <option value="olimpiada">Olimpiada</option>
+      <option value="apel">Apel szkolny</option>
+      <option value="zebranie">Zebranie z rodzicami</option>
+      <option value="rada">Rada pedagogiczna</option>
+      <option value="szkolenie">Szkolenie nauczycieli</option>
+      <option value="administracyjne">Termin administracyjny</option>
+      <option value="inne">Inne</option>
+    </optgroup>
+  </select>
+
+  <select id="filter-class" onchange="render()">
+    <option value="all">Wszystkie klasy</option>
+    <option value="6G">6G</option>
+    <option value="6H">6H</option>
+    <option value="7D">7D</option>
+    <option value="7E">7E</option>
+	<option value="8A">8A</option>
+    <option value="8B">8B</option>
+    <option value="2F">2F</option>
+    <option value="3C">3C</option>
+    <option value="Szkoła">Szkoła</option>
+    <option value="Szkoła-podstawowa">Szkoła podstawowa</option>
+    <option value="Liceum-ogólnokształcące">Liceum ogólnokształcące</option>
+    <option value="Klasy z językiem piotrowskim">Klasy z językiem piotrowskim</option>
+    <option value="6G-6H">6G oraz 6H</option>
+  </select>
+
+  <input
+    type="text"
+    id="search-events"
+    placeholder="🔎 Szukaj wpisów..."
+    oninput="render()"
+  >
+</div>
   
   <h2>📅 Terminarz – Piotr Rejmentowski</h2>
   
@@ -144,7 +219,8 @@
   <div class="modal-content">
   <h2 id="modal-title">Wpis kalendarza</h2>
   <input type="hidden" id="ev-id">
-  <input type="hidden" id="ev-date">
+  <label>Data wpisu:</label>
+<input type="date" id="ev-date" style="width:100%">
   
   <label>Wybierz rodzaj wpisu:</label>
   <div style="display: flex; gap: 10px; margin-bottom: 15px; margin-top: 5px;">
@@ -158,18 +234,19 @@
     <label>Klasa:</label>
 	
     <select id="ev-class" style="width:100%">
-      
-      <option value="6D">6D</option>
-      <option value="6E">6E</option>
-      <option value="7A">7A</option>
-      <option value="7B">7B</option>
-      <option value="1F">1F</option>
-      <option value="2C">2C</option>
-	  <option value="Szkoła">Szkoła</option>
-	  <option value="Szkoła-podstawowa">Szkoła podstawowa</option>
-	  <option value="Liceum-ogólnokształcące">Liceum ogólnokształcące</option>
-	  <option value="Klasy z językiem piotrowskim">Klasy z językiem piotrowskim</option>
-	  <option value="6D-6E">6D oraz 6E</option>
+    <option value="6G">6G</option>
+    <option value="6H">6H</option>
+    <option value="7D">7D</option>
+    <option value="7E">7E</option>
+	<option value="8A">8A</option>
+    <option value="8B">8B</option>
+    <option value="2F">2F</option>
+    <option value="3C">3C</option>
+    <option value="Szkoła">Szkoła</option>
+    <option value="Szkoła-podstawowa">Szkoła podstawowa</option>
+    <option value="Liceum-ogólnokształcące">Liceum ogólnokształcące</option>
+    <option value="Klasy z językiem piotrowskim">Klasy z językiem piotrowskim</option>
+    <option value="6G-6H">6G oraz 6H</option>
     </select>
 
     <label>Przedmiot:</label>
@@ -181,19 +258,41 @@
     
     <label>Rodzaj:</label>
     <select id="ev-type" style="width:100%">
-      <option value="sprawdzian">Sprawdzian</option>
-      <option value="kartkowka">Kartkówka</option>
-      <option value="odpowiedz">Odpowiedź ustna</option>
-      <option value="praca-klasowa">Praca klasowa</option>
-      <option value="projekt">Projekt</option>
-      <option value="dzien-wolny">Dzień wolny szkoły</option>
-      <option value="wydarzenie">Wydarzenie szkolne</option>
-      <option value="egzamin-probny">Egzamin próbny</option>
-      <option value="egzamin-glowny">Egzamin główny</option>
-	  
-	  <option value="zaliczenie">Zaliczenie</option>
-	  
-      <option value="inne">Inne</option>
+      <optgroup label="Kategorie podstawowe">
+  <option value="sprawdzian">Sprawdzian</option>
+  <option value="kartkowka">Kartkówka</option>
+  <option value="praca-klasowa">Praca klasowa</option>
+  <option value="odpowiedz">Odpowiedź ustna</option>
+  <option value="projekt">Projekt</option>
+  <option value="zaliczenie">Zaliczenie</option>
+  <option value="wydarzenie">Wydarzenie szkolne</option>
+  <option value="dzien-wolny">Dzień wolny szkoły</option>
+</optgroup>
+
+
+<optgroup label="Inne kategorie podstawowe">
+  <option value="plakat">Plakat</option>
+  <option value="cyfrowy-test">Cyfrowy test sprawdzający</option>
+  <option value="x1">X1</option>
+  <option value="x2">X2</option>
+  <option value="x3">X3</option>
+  <option value="x4">X4</option>
+  <option value="x5">X5</option>
+</optgroup>
+
+<optgroup label="Kategorie dodatkowe (które można użyć)">
+  <option value="egzamin-probny">Egzamin próbny</option>
+  <option value="egzamin-glowny">Egzamin główny</option>
+  <option value="wycieczka">Wycieczka szkolna</option>
+  <option value="konkurs">Konkurs</option>
+  <option value="olimpiada">Olimpiada</option>
+  <option value="apel">Apel szkolny</option>
+  <option value="zebranie">Zebranie z rodzicami</option>
+  <option value="rada">Rada pedagogiczna</option>
+  <option value="szkolenie">Szkolenie nauczycieli</option>
+  <option value="administracyjne">Termin administracyjny</option>
+  <option value="inne">Inne</option>
+</optgroup>
     </select>
   </div>
 
@@ -327,7 +426,38 @@
         </div>
       `;
 
-      dataStorage.filter(e => e.date === dateStr).forEach(ev => {
+      dataStorage.filter(e => {
+  if (e.date !== dateStr) return false;
+
+  const filterType = document.getElementById('filter-type').value;
+  const filterClass = document.getElementById('filter-class').value;
+  const search = document.getElementById('search-events').value.toLowerCase().trim();
+
+  // Filtrowanie według rodzaju
+  if (filterType === 'nieobecnosc') {
+    if (e.mainType !== 'nieobecnosc') return false;
+  } else if (filterType !== 'all') {
+    if (e.mainType === 'nieobecnosc' || e.type !== filterType) return false;
+  }
+
+  // Filtrowanie według klasy
+  if (filterClass !== 'all') {
+    if (e.mainType === 'nieobecnosc' || e.klasa !== filterClass) return false;
+  }
+
+  // Wyszukiwanie tekstowe
+  const searchText = [
+    e.subject,
+    e.klasa,
+    e.comment,
+    e.teacher,
+    e.type
+  ].join(' ').toLowerCase();
+
+  if (search && !searchText.includes(search)) return false;
+
+  return true;
+}).forEach(ev => {
         const evDiv = document.createElement('div');
         let mainContent = "";
 
@@ -341,7 +471,23 @@
           "egzamin-glowny": "Egzamin główny",
           "wydarzenie": "Wydarzenie szkolne",
           "inne": "Inne",
-          "projekt": "Projekt"
+          "projekt": "Projekt",
+		  "wycieczka": "Wycieczka szkolna",
+"konkurs": "Konkurs",
+"olimpiada": "Olimpiada",
+"apel": "Apel szkolny",
+"zebranie": "Zebranie z rodzicami",
+"rada": "Rada pedagogiczna",
+"szkolenie": "Szkolenie nauczycieli",
+"administracyjne": "Termin administracyjny",
+"zaliczenie": "Zaliczenie",
+"plakat": "Plakat",
+"cyfrowy-test": "Cyfrowy test sprawdzający",
+"x1": "X1",
+"x2": "X2",
+"x3": "X3",
+"x4": "X4",
+"x5": "X5"
         };
 
         if (ev.mainType === 'nieobecnosc') {
@@ -414,6 +560,10 @@
     const mainChoice = document.getElementById('ev-main-type').value;
     const subAbsType = document.getElementById('abs-sub-type').value;
     const startDateStr = document.getElementById('ev-date').value;
+	if (!startDateStr) {
+  alert("Proszę wybrać datę wpisu!");
+  return;
+}
 
     if (mainChoice === 'nieobecnosc') {
       const endDateStr = document.getElementById('abs-end-date').value;
@@ -428,6 +578,7 @@
       if (id) {
         const idx = dataStorage.findIndex(e => e.id == id);
         if (idx !== -1) {
+		  dataStorage[idx].date = startDateStr;
           dataStorage[idx].teacher = teacher;
           dataStorage[idx].timeMode = document.getElementById('abs-time-mode').value;
           dataStorage[idx].timeFrom = document.getElementById('abs-time-from').value;
