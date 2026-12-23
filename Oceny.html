@@ -655,12 +655,15 @@ select#klasa:disabled {
 
 <script>
     const klasy = {
-	'6DE-Język_Piotrowski': ['6D Jagoda Wiktorowicz', '6D Szymon Wiktorowicz', '6D Lena Pikura', '6D Antoni Pikura', '6E Amelia Wolińska', '6E Juliusz Borowski', '6E Paweł Kolski', '6E Antonina Mok'],
-	'7A-Język_Piotrowski': ['Maja Alryszewska', 'Paweł Kosztuk', 'Filip Majewski', 'Zuzanna Okejska', 'Katarzyna Więczykowska', 'Antoni Wolski'],
-	'7B-Język_Piotrowski': ['Amelia Krzyk', 'Aleksandra Kruk', 'Maciej Limonka', 'Natan Toleński', 'Patryk Drążek', 'Julia Beskidska'],
-	'1F-Język_Piotrowski': ['Juliusz Lentacz', 'Karol Więczkowski', 'Mia Żaczkiewicz', 'Lena Żyźniewska'],
-	'1F-Edukacja_dla_bezpieczeństwa': ['Juliusz Lentacz', 'Karol Więczkowski', 'Mia Żaczkiewicz', 'Lena Żyźniewska'],
-	'2C-Język_Piotrowski': ['Kacper Chmurkowski', 'Krystyna Kolewska', 'Patrycja Kowalska', 'Aleksander Piotrowski', 'Martyna Pieprz', 'Oliwier Brzęczyszczykiewicz']
+	'6GH-Język_piotrowski': ['6G Amelia Bukowińska', '6G Krzysztof Krukowski', '6G Aleksandra Wol', '6G Alicja Molińska', '6H Patrycja Szewska', '6H Krystyna Piętryszka', '6H Karol Soliński', '6H Antonina Wolska'],
+	'7D-Język_piotrowski': ['Jagoda Wiktorowicz', 'Szymon Wiktorowicz', 'Lena Pikura', 'Antoni Pikura'],
+	'7E-Język_piotrowski': ['Amelia Wolińska', 'Juliusz Borowski', 'Paweł Kolski', 'Antonina Mok'],
+	'8A-Język_piotrowski': ['Maja Alryszewska', 'Paweł Kosztuk', 'Filip Majewski', 'Zuzanna Okejska', 'Katarzyna Więczykowska', 'Antoni Wolski'],
+	'8B-Język_piotrowski': ['Amelia Krzyk', 'Aleksandra Kruk', 'Maciej Limonka', 'Natan Toleński', 'Patryk Drążek', 'Julia Beskidska'],
+	'2F-Język_piotrowski': ['Juliusz Lentacz', 'Karol Więczkowski', 'Mia Żaczkiewicz', 'Lena Żyźniewska'],
+	'3C-Język_piotrowski': ['Kacper Chmurkowski', 'Krystyna Kolewska', 'Patrycja Kowalska', 'Aleksander Piotrowski', 'Martyna Pieprz', 'Oliwier Brzęczyszczykiewicz']
+    
+	
 };
   window.addEventListener('DOMContentLoaded', () => {
 
@@ -837,7 +840,9 @@ window.przełączWliczanieOceny = function(klasa, uczen, idx, e) {
   if (target) {
     target.wliczana = !(target.wliczana !== false);
     localStorage.setItem('oceny', JSON.stringify(zapisane));
-    pokazTabele();
+
+pokazTabele();
+pokazTabelePodsumowania();
   }
 }
 
