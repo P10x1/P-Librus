@@ -985,12 +985,13 @@ footer p {
 
 <!-- Ukryty select, który nadal używany w kodzie -->
 <select id="klasa-select" style="display: none;">
-  <option value="6DE-Język_Piotrowski">6DE - Język Piotrowski</option>
-  <option value="7A-Język_Piotrowski">7A - Język Piotrowski</option>
-  <option value="7B-Język_Piotrowski">7B - Język Piotrowski</option>
-  <option value="1F-Język_Piotrowski">1F - Język Piotrowski</option>
-  <option value="1F-Edukacja_dla_bezpieczeństwa">1F - Edukacja dla bezpieczeństwa</option>
-  <option value="2C-Język_Piotrowski">2C - Język Piotrowski</option>
+  <option value="6GH-Język_piotrowski">6GH - Język Piotrowski</option>
+  <option value="7D-Język_piotrowski">7D - Język Piotrowski</option>
+  <option value="7E-Język_piotrowski">7E - Język Piotrowski</option>
+  <option value="8A-Język_piotrowski">8A - Język Piotrowski</option>
+  <option value="8B-Język_piotrowski">8B - Edukacja dla bezpieczeństwa</option>
+  <option value="2F-Język_piotrowski">2F - Język Piotrowski</option>
+  <option value="3C-Język_piotrowski">3C - Język Piotrowski</option>
 </select>
 
 <!-- NOWY WIDOK PLANU LEKCJI -->
@@ -1268,30 +1269,33 @@ function pominTemat() {
 // To blokuje wyskakiwanie okienka z prośbą o uprawnienia
 window.Notification = { requestPermission: () => Promise.resolve("denied"), permission: "denied" };
   const uczniowie = {
-    '2C-Język_Piotrowski': ['Kacper Chmurkowski', 'Krystyna Kolewska', 'Patrycja Kowalska', 'Aleksander Piotrowski', 'Martyna Pieprz', 'Oliwier Brzęczyszczykiewicz'],
-    '7A-Język_Piotrowski': ['Maja Alryszewska', 'Paweł Kosztuk', 'Filip Majewski', 'Zuzanna Okejska', 'Katarzyna Więczykowska', 'Antoni Wolski'],
-	'6DE-Język_Piotrowski': ['6D Jagoda Wiktorowicz', '6D Szymon Wiktorowicz', '6D Lena Pikura', '6D Antoni Pikura', '6E Amelia Wolińska', '6E Juliusz Borowski', '6E Paweł Kolski', '6E Antonina Mok'],
-	'1F-Język_Piotrowski': ['Juliusz Lentacz', 'Karol Więczkowski', 'Mia Żaczkiewicz', 'Lena Żyźniewska'],
-	'1F-Edukacja_dla_bezpieczeństwa': ['Juliusz Lentacz', 'Karol Więczkowski', 'Mia Żaczkiewicz', 'Lena Żyźniewska'],
-	'7B-Język_Piotrowski': ['Amelia Krzyk', 'Aleksandra Kruk', 'Maciej Limonka', 'Natan Toleński', 'Patryk Drążek', 'Julia Beskidska']
+    '3C-Język_piotrowski': ['Kacper Chmurkowski', 'Krystyna Kolewska', 'Patrycja Kowalska', 'Aleksander Piotrowski', 'Martyna Pieprz', 'Oliwier Brzęczyszczykiewicz'],
+    '8A-Język_piotrowski': ['Maja Alryszewska', 'Paweł Kosztuk', 'Filip Majewski', 'Zuzanna Okejska', 'Katarzyna Więczykowska', 'Antoni Wolski'],
+	'7D-Język_piotrowski': ['Jagoda Wiktorowicz', 'Szymon Wiktorowicz', 'Lena Pikura', 'Antoni Pikura'],
+	'7E-Język_piotrowski': ['Amelia Wolińska', 'Juliusz Borowski', 'Paweł Kolski', 'Antonina Mok'],
+	'6GH-Język_piotrowski': ['6G Amelia Bukowińska', '6G Krzysztof Krukowski', '6G Aleksandra Wol', '6G Alicja Molińska', '6H Patrycja Szewska', '6H Krystyna Piętryszka', '6H Karol Soliński', '6H Antonina Wolska'],
+	'2F-Język_piotrowski': ['Juliusz Lentacz', 'Karol Więczkowski', 'Mia Żaczkiewicz', 'Lena Żyźniewska'],
+	'8B-Język_piotrowski': ['Amelia Krzyk', 'Aleksandra Kruk', 'Maciej Limonka', 'Natan Toleński', 'Patryk Drążek', 'Julia Beskidska']
   };
   // Alias skróconych nazw na pełne klasy
 const aliasyKlas = {
-  "6DE": "6DE-Język_Piotrowski",
-  "7A": "7A-Język_Piotrowski",
-  "7B": "7B-Język_Piotrowski",
-  "1F": "1F-Język_Piotrowski",
-  "1F": "1F-Edukacja_dla_bezpieczeństwa",
-  "2C": "2C-Język_Piotrowski"
+  "6GH": "6GH-Język_piotrowski",
+  "7D": "7D-Język_piotrowski",
+  "7E": "7E-Język_piotrowski",
+  "2F": "2F-Język_piotrowski",
+  "8A": "8A-Język_piotrowski",
+  "8B": "8B-Język_piotrowski",
+  "3C": "3C-Język_pPiotrowski"
 };
 
 const daneDodatkoweKlas = {
-  '2C-Język_Piotrowski': { wychowawca: 'Maria Oksejska', podrecznik: 'Piotrowskie zastosowanie 2 (NOWE WYDANIE 11-2026)' },
-  '7B-Język_Piotrowski': { wychowawca: 'Krzysztof Sowa', podrecznik: 'NOWY Język piotrowski na czasie' },
-  '7A-Język_Piotrowski': { wychowawca: 'Paweł Krak', podrecznik: 'NOWE Piotrowskie słowa' },
-  '6DE-Język_Piotrowski': { wychowawca: 'Julia Bośniak (6D) oraz Anna Łezka (6E)', podrecznik: 'Odkryj język piotrowski' },
-  '1F-Język_Piotrowski': { wychowawca: 'Patryk Prosiak', podrecznik: 'Piotrowskie zastosowanie 1' },
-  '1F-Edukacja_dla_bezpieczeństwa': { wychowawca: 'Patryk Prosiak', podrecznik: 'Żyję i działam bezpiecznie. Podręcznik do edukacji dla bezpieczeństwa dla liceum ogólnokształcącego i technikum' },
+  '3C-Język_piotrowski': { wychowawca: 'Maria Oksejska', podrecznik: 'Piotrowskie zastosowanie 3 (NOWE WYDANIE 11-2026)' },
+  '8B-Język_piotrowski': { wychowawca: 'Krzysztof Sowa', podrecznik: 'NOWY Język piotrowski na czasie' },
+  '6GH-Język_piotrowski': { wychowawca: 'Martyna Wilska (6G), Pomela Muk (6H)', podrecznik: 'Odkryj język piotrowski' },
+  '8A-Język_piotrowski': { wychowawca: 'Paweł Krak', podrecznik: 'Peter Password B1' },
+  '7D-Język_piotrowski': { wychowawca: 'Julia Bośniak', podrecznik: 'NOWE Piotrowskie słowa 7' },
+  '7E-Język_piotrowski': { wychowawca: 'Anna Łezka', podrecznik: 'NOWY Język piotrowski na czasie' },
+  '2F-Język_piotrowski': { wychowawca: 'Patryk Prosiak', podrecznik: 'Piotrowskie zastosowanie 1' },
   'Własna': { wychowawca: '—', podrecznik: '—' }
 };
 
@@ -1300,12 +1304,12 @@ function normalizujKlase(klasa) {
 }
 const tematy = {
 
-  "6DE-Język_Piotrowski": ["Lekcja organizacyjno wprowadzeniowa. Zapoznanie z podręcznikiem. O języku piotrowskim oraz jak korzystać z podręcznika", "DZIAŁ 1 - PODSTAWY JĘZYKA PIOTROWSKIEGO ORAZ PODSTAWOWE CZĘŚĆI MOWY", "Alfabet języka piotrowskiego oraz dziedziny alfabetyki", "Wprowadzenie do języka. Osoby, liczba pojedyncza oraz liczba mnoga.", "Podstawy części mowy. Rzeczowniki, czasowniki oraz przyimki.", "Przymiotniki i przysłówki. Końcówka przymiotnikowo osobowa i kolory.", "Liczebniki, czyli liczby oraz daty z nimi związane.", "Powtórzenie z działu 1.", "Sprawdzian - Dział 1. Podstawy języka piotrowskiego i podstawowe części mowy", "DZIAŁ 2 - PODSTAWY GRAMATYKI JĘZYKA PIOTROWSKIEGO. PAST SIMPLE.", "Podstawy gramatyki piotrowskiej, czyli przeczenia, czasy i informacje.","Wprowadzenie do czasu gramatycznego Past Simple.", "Past Simple - zastosowanie ogólność i wyrażanie upodobań.", "Podstawy gramatyki piotrowskiej","Past Simple - zastosowanie regularność.","Past Simple - zastosowanie opis osobowy stały.","Podstawy zaimków osobowych.", "Powtórzenie z działu 2.", "Sprawdzian - Dział 2. Podstawy gramatyki języka piotrowskiego"],
+  "6GH-Język_piotrowski": ["Lekcja organizacyjno wprowadzeniowa. Zapoznanie z podręcznikiem. O języku piotrowskim oraz jak korzystać z podręcznika", "DZIAŁ 1 - PODSTAWY JĘZYKA PIOTROWSKIEGO ORAZ PODSTAWOWE CZĘŚĆI MOWY", "Alfabet języka piotrowskiego oraz dziedziny alfabetyki", "Wprowadzenie do języka. Osoby, liczba pojedyncza oraz liczba mnoga.", "Podstawy części mowy. Rzeczowniki, czasowniki oraz przyimki.", "Przymiotniki i przysłówki. Końcówka przymiotnikowo osobowa i kolory.", "Liczebniki, czyli liczby oraz daty z nimi związane.", "Powtórzenie z działu 1.", "Sprawdzian - Dział 1. Podstawy języka piotrowskiego i podstawowe części mowy", "DZIAŁ 2 - PODSTAWY GRAMATYKI JĘZYKA PIOTROWSKIEGO. PAST SIMPLE.", "Podstawy gramatyki piotrowskiej, czyli przeczenia, czasy i informacje.","Wprowadzenie do czasu gramatycznego Past Simple.", "Past Simple - zastosowanie ogólność i wyrażanie upodobań.", "Podstawy gramatyki piotrowskiej","Past Simple - zastosowanie regularność.","Past Simple - zastosowanie opis osobowy stały.","Podstawy zaimków osobowych.", "Powtórzenie z działu 2.", "Sprawdzian - Dział 2. Podstawy gramatyki języka piotrowskiego"],
 	    
 
-"7A-Język_Piotrowski": ["DZIAŁ 1 - CZŁOWIEK", "Człowiek - Vocabulary", "Człowiek - Gramar", "Człowiek - Buking", "Człowiek - Writing", "Człowiek - Revision", "Sprawdzian z działu Człowiek", "DZIAŁ 2 - ZDROWIE", "Zdrowie - Vocabulary", "Zdrowie - Gramar", "Zdrowie - Buking", "Zdrowie - Writing", "Zdrowie - Revision", "Sprawdzian z działu Zdrowie", "DZIAŁ 3 - ŻYCIE PRYWATNE", "Życie prywatne - Vocabulary", "Życie prywatne - Gramar", "Życie prywatne - Buking", "Życie prywatne - Writing", "Życie prywatne - Revision", "Sprawdzian z działu Życie prywatne", "DZIAŁ 4 - ŚWIAT I PRZYRODA", "Świat i przyroda - Vocabulary", "Świat i przyroda - Gramar", "Świat i przyroda - Buking", "Świat i przyroda - Writing", "Świat i przyroda - Revision", "Sprawdzian z działu Świat i przyroda"],
+"7D-Język_piotrowski": ["DZIAŁ 1 - CZŁOWIEK", "Człowiek - Vocabulary", "Człowiek - Gramar", "Człowiek - Buking", "Człowiek - Writing", "Człowiek - Revision. Powtórzenie", "Sprawdzian z działu Człowiek", "DZIAŁ 2 - ZDROWIE", "Zdrowie - Vocabulary", "Zdrowie - Gramar", "Zdrowie - Buking", "Zdrowie - Writing", "Zdrowie - Revision. Powtórzenie.", "Sprawdzian z działu Zdrowie", "DZIAŁ 3 - ŻYCIE PRYWATNE", "Życie prywatne - Vocabulary", "Życie prywatne - Gramar", "Życie prywatne - Buking", "Życie prywatne - Writing", "Życie prywatne - Revision. Powtórzenie", "Sprawdzian z działu Życie prywatne", "DZIAŁ 4 - ŚWIAT I PRZYRODA", "Świat i przyroda - Vocabulary", "Świat i przyroda - Gramar", "Świat i przyroda - Buking", "Świat i przyroda - Writing", "Świat i przyroda - Revision. Powtórzenie.", "Sprawdzian z działu Świat i przyroda"],
 
-"7B-Język_Piotrowski": [
+"7E-Język_piotrowski": [
     "DZIAŁ 1 - ZDROWIE",
     "Części ciała i zdrowy styl życia",
     "Choroby, bóle i nieprzypadki",
@@ -1338,57 +1342,68 @@ const tematy = {
     "Sprawdzian z działu 4. Człowiek"
 ],
 
+"8A-Język_piotrowski": [
+    "DZIAŁ 1 - PRACA",
+    "Praca - Vocabulary. Zawody, miejsca prac, zmiany w karierze",
+    "Praca - Gramar 1. Czas gramatyczny Present Hadsing",
+	"Praca - Gramar 2. Odmiana zawodów przez osoby.",
+    "Praca - Buking. Rodzaje zadań bukingowych oraz rozwiązywanie zadań typów 1-3.",
+	"Praca - Writing. Wprowadzenie do e-mail. Pisanie e-mail.",
+    "Praca - Revision. Powtórzenie materiału z działu Praca.",
+    "Sprawdzian z działu 1. Praca",
+	"+ Praca - Nagrań i lang funkq (temat dodatkowy)",
 
+    "DZIAŁ 2 - EDUKACJA",
+    "Edukacja - Vocabulary. Zajęcia lekcyjne, przedmioty, czasowniki związane z edukacją.",
+    "Edukacja - Gramar 1. Czas gramatyczny Present Simple.",
+    "Edukacja - Gramar 2. Stopniowanie przymiotników i przysłówków.",
+    "Edukacja - Buking. Rozwiązywanie zadań bukingowych typu 1-3. Wyrażanie zajęć dodatkowych.",
+    "Edukacja - Vocabulary i writing. Pracownicy szkoły i miejsca w szkole. Pisanie e-mail.",
+	"Edukacja - Revision. Powtórzenie materiału z działu Edukacja.",
+    "Sprawdzian z działu 2. Edukacja",
+	"+ Edukacja - Nagrań i lang funkq (temat dodatkowy)",
 
-"1F-Edukacja_dla_bezpieczeństwa": [
-  "1. Alarmowanie i ewakuacja",
-  "Rozdział 1. Podstawy pierwszej pomocy",
-  "1. Podstawowe wiadomości z zakresu pierwszej pomocy",
-  "2. Postępowanie na miejscu zdarzenia",
-  "3. Pomoc osobie nieprzytomnej",
-  "4. Resuscytacja krążeniowo-oddechowa",
-  "5. Ciało obce w organizmie",
-  "6. Rany i krwotoki",
-  "7. Urazy kości i stawów",
-  "8. Oparzenia i odmrożenia",
-  "9. Inne groźne przypadki",
-  "Sprawdź, czy potrafisz!",
-  "Rozdział 2. Zagrożenia i działania ratownicze",
-  "1. Rodzaje zagrożeń i ochrona przed nimi",
-  "2. Pożary",
-  "3. Powodzie i inne zagrożenia naturalne",
-  "4. Zagrożenia terrorystyczne i zagrożenia cyberbezpieczeństwa",
-  "5. Zagrożenia promieniotwórcze i skażenia",
-  "6. Wypadki i inne zagrożenia spowodowane działalnością człowieka",
-  "Sprawdź, czy potrafisz!",
-  "Rozdział 3. Bezpieczeństwo i system obronny państwa",
-  "1. Bezpieczeństwo państwa",
-  "2. Siły Zbrojne Rzeczypospolitej Polskiej",
-  "3. Ochrona ludności i dóbr kultury oraz obrona cywilna",
-  "Sprawdź, czy potrafisz!",
-  "Rozdział 4. Edukacja obronna",
-  "1. Sztuka przetrwania w sytuacji zagrożenia",
-  "2. Szkolenie strzeleckie",
-  "Sprawdź, czy potrafisz!",
-  "Temat dodatkowy. Edukacja zdrowotna – wybrane zagadnienia"
+    "DZIAŁ 3 - MIEJSCE ZAMIESZKANIA",
+    "Miejsce zamieszkania - Vocabulary. Rodzaje miejsc zamieszkania, Meble, Na zewnątrz.",
+    "Miejsce zamieszkania - Gramar 1. Czas gramatyczny Present Past.",
+    "Miejsce zamieszkania - Gramar 2. Zaimki osobowe i zaimki dzierżawcze.",
+    "Miejsce zamieszkania - Buking. Rozwiązywanie zadań bukingowych typu 1-3. Zadanie bukingowe typu 4 (dodatkowy).",
+	"Miejsce zamieszkania - Vocabulary i writing. Pomieszczenia w szkole i określenia pomieszczeń i domów. Pisanie e-mail.",
+	"Miejsce zamieszkania - Revision. Powtórzenie materiału z działu Miejsce zamieszkania",
+    "Sprawdzian z działu 3. Miejsce zamieszkania",
+	"+ Miejsce zamieszkania - Nagrań i lang funkq (temat dodatkowy)"
+],
+
+"8B-Język_piotrowski": [
+    "DZIAŁ 1 - MIEJSCE ZAMIESZKANIA",
+    "1.1. - Rodzaje miejsc zamieszkania",
+    "1.2. - Słownictwo: Meble i obiekty zewnętrzne",
+    "1.3. - Określenia pomieszczeń i domów",
+	"1.4. - Present Simple ",
+	"+ Temat dodatkowy. Plany i opisy domów, pokoi i ogrodu",
+    "Powtórzenie materiału z działu 1. Miejsce zamieszkania",
+    "Sprawdzian z działu 1. Miejsce zamieszkania",
+
+    "DZIAŁ 2 - PRACA",
+    "2.1. - Zawody",
+    "2.2. - Miejsca prac",
+    "2.3. - Odmiana zawodów przez osoby",
+    "2.4. - Present Hadsing",
+    "Powtórzenie materiału z działu 2. Praca",
+    "Sprawdzian z działu 2. Praca",
+
+    "DZIAŁ 3 - ŻYCIE W SZKOLE",
+    "3.1. - Zajęcia i przedmioty fizyczne",
+    "3.2. - Pracownicy i pomieszczenia",
+    "3.3. - Czasowniki szkolne",
+	"3.4. - Present Past",
+	"+ Temat dodatkowy. Stopniowanie przymiotników.",
+    "Powtórzenie materiału z działu 3. Życie w szkole",
+    "Sprawdzian z działu 3. Życie w szkole"
 ],
 
 
-
-
-
-"1F-Język_Piotrowski": [
-  "DZIAŁ 1 - SPORT",
-  "Vocabulary (1)", "Gramar (1)", "Buking (1)", "Writing (1)", "Revision (1)", "Sprawdzian (1)",
-  "DZIAŁ 2 - KULTURA",
-  "Vocabulary (2)", "Gramar (2)", "Buking (2)", "Writing (2)", "Revision (2)", "Sprawdzian (2)",
-  "DZIAŁ 3 - TURYSTYKA",
-  "Vocabulary (3)", "Gramar (3)", "Buking (3)", "Writing (3)", "Revision (3)", "Sprawdzian (3)",
-  "DZIAŁ 4 - TEMATY DODATKOWE",
-  "+ Porównanie czasów teraźniejszych", "+ Stopniowanie przymiotników", "+ Słuchanie"
-],
-
-"2C-Język_Piotrowski": [
+"2F-Język_piotrowski": [
   "DZIAŁ 1 - ŚWIAT PRZYRODY",
   "Vocabulary (1)", "Gramar (1)", "Buking (1)", "Writing (1)", "Revision (1)", "Sprawdzian (1)",
   "DZIAŁ 2 - NAUKA I TECHNIKA",
@@ -2502,63 +2517,70 @@ function przywrocKlaseInterfejs(klasa) {
 <script>
 const planLekcji = {
   "poniedziałek": [
-    { nr: 1, klasa: "6DE-Język_Piotrowski" },
-	{ nr: 2, klasa: "7A-Język_Piotrowski" },
-    { nr: 3, klasa: "7B-Język_Piotrowski" },
-	{ nr: 4, klasa: "1F-Język_Piotrowski" },
-	{ nr: 5, klasa: "1F-Edukacja_dla_bezpieczeństwa" },
-    { nr: 6, klasa: "2C-Język_Piotrowski" }
+    { nr: 1, klasa: "6GH-Język_piotrowski" },
+	{ nr: 2, klasa: "7D-Język_piotrowski" },
+    { nr: 3, klasa: "7E-Język_piotrowski" },
+	{ nr: 4, klasa: "8A-Język_piotrowski" },
+	{ nr: 5, klasa: "8B-Język_piotrowski" },
+    { nr: 6, klasa: "2F-Język_piotrowski" },
+	{ nr: 7, klasa: "3C-Język_piotrowski" }
 	
 	
   ],
   "wtorek": [
-    { nr: 1, klasa: "6DE-Język_Piotrowski" },
-	{ nr: 2, klasa: "7A-Język_Piotrowski" },
-    { nr: 3, klasa: "7B-Język_Piotrowski" },
-	{ nr: 4, klasa: "1F-Język_Piotrowski" },
-	{ nr: 5, klasa: "1F-Edukacja_dla_bezpieczeństwa" },
-    { nr: 6, klasa: "2C-Język_Piotrowski" }
+    { nr: 1, klasa: "6GH-Język_piotrowski" },
+	{ nr: 2, klasa: "7D-Język_piotrowski" },
+    { nr: 3, klasa: "7E-Język_piotrowski" },
+	{ nr: 4, klasa: "8A-Język_piotrowski" },
+	{ nr: 5, klasa: "8B-Język_piotrowski" },
+    { nr: 6, klasa: "2F-Język_piotrowski" },
+	{ nr: 7, klasa: "3C-Język_piotrowski" }
   ],
   "środa": [
-    { nr: 1, klasa: "6DE-Język_Piotrowski" },
-	{ nr: 2, klasa: "7A-Język_Piotrowski" },
-    { nr: 3, klasa: "7B-Język_Piotrowski" },
-	{ nr: 4, klasa: "1F-Język_Piotrowski" },
-	{ nr: 5, klasa: "1F-Edukacja_dla_bezpieczeństwa" },
-    { nr: 6, klasa: "2C-Język_Piotrowski" }
+    { nr: 1, klasa: "6GH-Język_piotrowski" },
+	{ nr: 2, klasa: "7D-Język_piotrowski" },
+    { nr: 3, klasa: "7E-Język_piotrowski" },
+	{ nr: 4, klasa: "8A-Język_piotrowski" },
+	{ nr: 5, klasa: "8B-Język_piotrowski" },
+    { nr: 6, klasa: "2F-Język_piotrowski" },
+	{ nr: 7, klasa: "3C-Język_piotrowski" }
   ],
   "czwartek": [
-    { nr: 1, klasa: "6DE-Język_Piotrowski" },
-	{ nr: 2, klasa: "7A-Język_Piotrowski" },
-    { nr: 3, klasa: "7B-Język_Piotrowski" },
-	{ nr: 4, klasa: "1F-Język_Piotrowski" },
-	{ nr: 5, klasa: "1F-Edukacja_dla_bezpieczeństwa" },
-    { nr: 6, klasa: "2C-Język_Piotrowski" }
+    { nr: 1, klasa: "6GH-Język_piotrowski" },
+	{ nr: 2, klasa: "7D-Język_piotrowski" },
+    { nr: 3, klasa: "7E-Język_piotrowski" },
+	{ nr: 4, klasa: "8A-Język_piotrowski" },
+	{ nr: 5, klasa: "8B-Język_piotrowski" },
+    { nr: 6, klasa: "2F-Język_piotrowski" },
+	{ nr: 7, klasa: "3C-Język_piotrowski" }
 
   ],
   "piątek": [
-    { nr: 1, klasa: "6DE-Język_Piotrowski" },
-	{ nr: 2, klasa: "7A-Język_Piotrowski" },
-    { nr: 3, klasa: "7B-Język_Piotrowski" },
-	{ nr: 4, klasa: "1F-Język_Piotrowski" },
-	{ nr: 5, klasa: "1F-Edukacja_dla_bezpieczeństwa" },
-    { nr: 6, klasa: "2C-Język_Piotrowski" }
+    { nr: 1, klasa: "6GH-Język_piotrowski" },
+	{ nr: 2, klasa: "7D-Język_piotrowski" },
+    { nr: 3, klasa: "7E-Język_piotrowski" },
+	{ nr: 4, klasa: "8A-Język_piotrowski" },
+	{ nr: 5, klasa: "8B-Język_piotrowski" },
+    { nr: 6, klasa: "2F-Język_piotrowski" },
+	{ nr: 7, klasa: "3C-Język_piotrowski" }
   ],
     "sobota": [
-    { nr: 1, klasa: "6DE-Język_Piotrowski" },
-	{ nr: 2, klasa: "7A-Język_Piotrowski" },
-    { nr: 3, klasa: "7B-Język_Piotrowski" },
-	{ nr: 4, klasa: "1F-Język_Piotrowski" },
-	{ nr: 5, klasa: "1F-Edukacja_dla_bezpieczeństwa" },
-    { nr: 6, klasa: "2C-Język_Piotrowski" }
+    { nr: 1, klasa: "6GH-Język_piotrowski" },
+	{ nr: 2, klasa: "7D-Język_piotrowski" },
+    { nr: 3, klasa: "7E-Język_piotrowski" },
+	{ nr: 4, klasa: "8A-Język_piotrowski" },
+	{ nr: 5, klasa: "8B-Język_piotrowski" },
+    { nr: 6, klasa: "2F-Język_piotrowski" },
+	{ nr: 7, klasa: "3C-Język_piotrowski" }
   ],
   "niedziela": [
-    { nr: 1, klasa: "6DE-Język_Piotrowski" },
-	{ nr: 2, klasa: "7A-Język_Piotrowski" },
-    { nr: 3, klasa: "7B-Język_Piotrowski" },
-	{ nr: 4, klasa: "1F-Język_Piotrowski" },
-	{ nr: 5, klasa: "1F-Edukacja_dla_bezpieczeństwa" },
-    { nr: 6, klasa: "2C-Język_Piotrowski" }
+    { nr: 1, klasa: "6GH-Język_piotrowski" },
+	{ nr: 2, klasa: "7D-Język_piotrowski" },
+    { nr: 3, klasa: "7E-Język_piotrowski" },
+	{ nr: 4, klasa: "8A-Język_piotrowski" },
+	{ nr: 5, klasa: "8B-Język_piotrowski" },
+    { nr: 6, klasa: "2F-Język_piotrowski" },
+	{ nr: 7, klasa: "3C-Język_piotrowski" }
   ]
 };
 // 🔸 Pobieranie zakończonych klas z pamięci przeglądarki (localStorage)
