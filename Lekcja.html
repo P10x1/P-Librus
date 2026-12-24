@@ -879,6 +879,36 @@ footer p {
 .temat-ikona.czerwony {
   color: #dc3545;
 }
+
+	  /* Kwadratowe pola frekwencji */
+#attendanceTable input[type="checkbox"],
+#attendanceTable input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 17px;
+    height: 17px;
+    border: 1.5px solid #999;
+    border-radius: 3px;
+    background: white;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+#attendanceTable input[type="checkbox"]:checked,
+#attendanceTable input[type="radio"]:checked {
+    background: #123e61;
+    border-color: #123e61;
+}
+
+#attendanceTable input[type="checkbox"]:checked::after,
+#attendanceTable input[type="radio"]:checked::after {
+    content: "✓";
+    color: white;
+    display: block;
+    font-size: 13px;
+    text-align: center;
+    line-height: 15px;
+}
 </style>
 </head>
 <body>
