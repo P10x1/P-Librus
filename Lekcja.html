@@ -1204,6 +1204,25 @@ const wszystkieTematy = (tematy[klasa] || []).filter(t => {
   <input type="text" id="zastepca" placeholder="Wpisz nazwisko zastępcy..." />
 </div>
 
+<div style="margin-top: 18px; margin-bottom: 15px; display: flex; flex-direction: column; gap: 10px;">
+
+    <label style="display: flex; align-items: center; gap: 9px; cursor: pointer;">
+        <input type="checkbox" checked>
+        Licz realizację w zestawieniach
+    </label>
+
+    <label style="display: flex; align-items: center; gap: 9px; cursor: pointer;">
+        <input type="checkbox" checked>
+        Lekcja realizowana w ramach minimum podstawy programowej,
+    </label>
+
+    <label style="display: flex; align-items: center; gap: 9px; cursor: pointer;">
+        <input type="checkbox">
+        Przypisz umiejętności do tematu
+    </label>
+
+</div>
+	  
   <button onclick="zapiszLekcje()">Zapisz lekcję</button>
 </div>
 
